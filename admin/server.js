@@ -159,6 +159,20 @@ function allowedPaths(pageSchema, data) {
   return new Set(r.paths);
 }
 
+/* Списки, которым схема разрешает менять состав. Ключ — путь к массиву,
+   значение — заготовка нового элемента и минимально допустимая длина.
+   Всё, чего здесь нет, добавить или удалить через админку нельзя. */
+function editableLists(pageSchema, data) {
+  const map = new Map();
+  for (const l of views.editor(pageSchema, data, {}).lists) map.set(l.path, l);
+  return map;
+}
+
+function getArray(obj, path) {
+  const v = String(path).split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  return Array.isArray(v) ? v : null;
+}
+
 function setPath(obj, path, value) {
   const keys = String(path).split('.');
   let o = obj;
@@ -395,6 +409,47 @@ const server = http.createServer(async (req, res) => {
       snapshot(page.label);
       writeJson(page.file, data);
       return json(res, 200, { ok: true, applied });
+    }
+
+    /* Добавление и удаление элементов списка. Делается на сервере, а не в
+       браузере: индексы полей задаются при отрисовке, и любая правка состава
+       на клиенте их бы рассинхронизировала. */
+    if ((p === '/api/list-add' || p === '/api/list-remove') && req.method === 'POST') {
+      const payload = JSON.parse(await readBody(req));
+      /* Из режима правки на сайте приходит блок «страница/группа»,
+         из спискового — просто страница. Дальше разницы нет. */
+      const b = payload.block
+        ? parseBlock(payload.block)
+        : (PAGES[payload.page] ? { pageKey: payload.page, page: PAGES[payload.page] } : null);
+      if (!b) return json(res, 400, { error: 'Неизвестная страница' });
+
+      const data = readJson(b.page.file);
+      const allowed = editableLists(b.page.schema, data);
+      const def = allowed.get(payload.path);
+      if (!def) return json(res, 400, { error: 'В этом списке состав менять нельзя' });
+
+      const arr = getArray(data, payload.path);
+      if (!arr) return json(res, 400, { error: 'Список не найден' });
+
+      if (p === '/api/list-add') {
+        arr.push(JSON.parse(JSON.stringify(def.newItem)));
+        snapshot(b.page.label + ': добавлен пункт');
+      } else {
+        const i = Number(payload.index);
+        if (!Number.isInteger(i) || i < 0 || i >= arr.length) {
+          return json(res, 400, { error: 'Такого пункта нет' });
+        }
+        if (arr.length <= def.min) {
+          return json(res, 400, {
+            error: 'Нельзя удалить последний пункт — в списке «' + def.label + '» должен остаться хотя бы один'
+          });
+        }
+        arr.splice(i, 1);
+        snapshot(b.page.label + ': удалён пункт');
+      }
+
+      writeJson(b.page.file, data);
+      return json(res, 200, { ok: true, count: arr.length });
     }
 
     if (p === '/api/build' && req.method === 'POST') {

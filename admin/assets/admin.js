@@ -110,6 +110,33 @@
 
   if (saveBtn) saveBtn.addEventListener('click', function () { save().catch(function () {}); });
 
+  /* ── Добавить и удалить пункт списка ─────────────────── */
+  /* Состав меняет сервер, поэтому сохраняем набранное и перезагружаем
+     страницу: иначе номера полей разъедутся с тем, что лежит в файле. */
+  document.addEventListener('click', function (e) {
+    var add = e.target.closest && e.target.closest('[data-add]');
+    var del = e.target.closest && e.target.closest('[data-del]');
+    if (!add && !del) return;
+    e.preventDefault();
+    if (del) {
+      e.stopPropagation();
+      if (!window.confirm('Удалить этот пункт? Вернуть можно будет через «Историю версий».')) return;
+    }
+    var url = add ? '/admin/api/list-add' : '/admin/api/list-remove';
+    var body = add
+      ? { page: window.__PAGE__, path: add.getAttribute('data-add') }
+      : { page: window.__PAGE__, path: del.getAttribute('data-del'), index: Number(del.getAttribute('data-i')) };
+
+    busy(true, add ? 'Добавляю…' : 'Удаляю…');
+    save()
+      .then(function () { return post(url, body); })
+      .then(function () { dirty = false; window.location.reload(); })
+      .catch(function (err) {
+        busy(false);
+        say((err && err.error) || 'Не получилось', 'err');
+      });
+  });
+
   if (draftBtn) draftBtn.addEventListener('click', function () {
     save()
       .then(function () {

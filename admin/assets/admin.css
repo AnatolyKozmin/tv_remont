@@ -187,3 +187,19 @@ body.siteview{height:100vh; display:flex; flex-direction:column; overflow:hidden
   .split{grid-template-columns:1fr; grid-template-rows:1fr auto}
   .split__side{border-left:0; border-top:1px solid var(--line); max-height:50vh}
 }
+
+/* ── Кнопки состава списка ─────────────────────────────── */
+.mini{
+  margin-left:auto; border:1px solid var(--line); background:#fff; color:var(--dim);
+  font:600 11px/1 inherit; padding:5px 9px; border-radius:6px; cursor:pointer;
+  white-space:nowrap; flex:0 0 auto;
+}
+.mini--add{color:var(--accent); border-color:#C3D2FF; background:#F2F6FF}
+.mini--add:hover{background:var(--accent); border-color:var(--accent); color:#fff}
+.mini--del{opacity:0; color:var(--warn); border-color:#EBC7C0}
+.item summary:hover .mini--del,
+.item[open] .mini--del{opacity:1}
+.mini--del:hover{background:var(--warn); border-color:var(--warn); color:#fff}
+
+.item__ttl{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.item summary{gap:8px}

@@ -92,16 +92,60 @@
 
   panelX.addEventListener('click', closePanel);
 
-  /* ── Сохранение блока ────────────────────────────────── */
-  panel.addEventListener('submit', function (e) {
-    e.preventDefault();
+  /* ── Добавить и удалить пункт ────────────────────────── */
+  /* Состав списка меняет сервер, поэтому сначала сохраняем то, что человек
+     уже успел напечатать, иначе правки затрутся при перерисовке панели. */
+  function structural(url, body, confirmText) {
     if (!current) return;
+    if (confirmText && !window.confirm(confirmText)) return;
+    var keep = current.block;
+    say(panelStatus, 'Сохраняю…');
+    saveValues()
+      .then(function () { return post(url, Object.assign({ block: keep }, body)); })
+      .then(function () { return post('/admin/api/build', { target: 'edit' }); })
+      .then(function () {
+        dirty = false;
+        openBlock(keep);
+        reloadFrame();
+      })
+      .catch(function (e) {
+        say(panelStatus, (e && e.error) || 'Не получилось', 'err');
+        if (e && e.details && e.details.length) window.alert(e.details.join('\n'));
+      });
+  }
+
+  panelBody.addEventListener('click', function (e) {
+    var add = e.target.closest('[data-add]');
+    if (add) {
+      e.preventDefault();
+      structural('/admin/api/list-add', { path: add.getAttribute('data-add') });
+      return;
+    }
+    var del = e.target.closest('[data-del]');
+    if (del) {
+      e.preventDefault();
+      e.stopPropagation();
+      structural('/admin/api/list-remove', {
+        path: del.getAttribute('data-del'),
+        index: Number(del.getAttribute('data-i'))
+      }, 'Удалить этот пункт? Вернуть можно будет через «Историю версий».');
+    }
+  });
+
+  /* ── Сохранение блока ────────────────────────────────── */
+  function saveValues() {
     var values = {};
     panelBody.querySelectorAll('.fld[data-path]').forEach(function (el) {
       values[el.getAttribute('data-path')] = el.value;
     });
+    return post('/admin/api/save', { page: current.page, values: values });
+  }
+
+  panel.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!current) return;
     say(panelStatus, 'Сохраняю…');
-    post('/admin/api/save', { page: current.page, values: values })
+    saveValues()
       .then(function () {
         dirty = false;
         say(panelStatus, 'Сохранено, обновляю вид…', 'ok');

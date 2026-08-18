@@ -12,6 +12,13 @@
 const SEO_TITLE = { type: 'text', max: 60, hint: 'Заголовок вкладки браузера и строка в поиске. Длиннее 60 знаков — обрежется.' };
 const SEO_DESC = { type: 'textarea', max: 160, hint: 'Описание под ссылкой в поиске. Оптимально 150–160 знаков.' };
 
+/* Заготовки для кнопки «Добавить». Структура нового элемента задаётся здесь,
+   чтобы через админку нельзя было создать запись с произвольным набором полей. */
+const NEW_PRICE_ROW = { name: 'Новая работа', from: 2000, to: 3000, note: '' };
+const NEW_FAQ = { q: 'Новый вопрос', a: 'Ответ на него.' };
+const NEW_FAQ_SEO = { q: 'Новый вопрос', a: 'Ответ на него.', aShort: '' };
+
+
 /* ── Общее ─────────────────────────────────────────────── */
 
 const common = {
@@ -281,6 +288,7 @@ const home = {
         { path: 'voprosy.h2', label: 'Заголовок', type: 'text', max: 60 },
         {
           path: 'voprosy.items', label: 'Вопросы и ответы', type: 'list', itemTitle: 'q',
+          addable: true, newItem: NEW_FAQ, min: 1,
           fields: [
             { key: 'q', label: 'Вопрос', type: 'text', max: 70 },
             { key: 'a', label: 'Ответ', type: 'textarea', max: 400, md: true }
@@ -334,7 +342,7 @@ const ceny = {
             { key: 'eyebrow', label: 'Надзаголовок', type: 'text', max: 22 },
             { key: 'h2', label: 'Заголовок раздела', type: 'text', max: 60 },
             { key: 'lede', label: 'Вводный абзац', type: 'textarea', max: 220, hint: 'Можно оставить пустым.' },
-            { key: 'rows', label: 'Строки прайса', type: 'list', itemTitle: 'name', fields: PRICE_ROW_FIELDS }
+            { key: 'rows', label: 'Строки прайса', type: 'list', itemTitle: 'name', fields: PRICE_ROW_FIELDS, addable: true, newItem: NEW_PRICE_ROW, min: 1 }
           ]
         }
       ]
@@ -362,6 +370,7 @@ const ceny = {
         { path: 'faq.h2', label: 'Заголовок', type: 'text', max: 60 },
         {
           path: 'faq.items', label: 'Вопросы и ответы', type: 'list', itemTitle: 'q',
+          addable: true, newItem: NEW_FAQ, min: 1,
           fields: [
             { key: 'q', label: 'Вопрос', type: 'text', max: 70 },
             { key: 'a', label: 'Ответ', type: 'textarea', max: 400, md: true }
@@ -486,7 +495,7 @@ const symptom = {
       title: 'Прайс на этой странице',
       fields: [
         { path: 'prices.lede', label: 'Пояснение над прайсом', type: 'textarea', max: 220, hint: 'Пусто — возьмётся общий текст про шкалы.' },
-        { path: 'prices.rows', label: 'Строки прайса', type: 'list', itemTitle: 'name', fields: PRICE_ROW_FIELDS }
+        { path: 'prices.rows', label: 'Строки прайса', type: 'list', itemTitle: 'name', fields: PRICE_ROW_FIELDS, addable: true, newItem: NEW_PRICE_ROW, min: 1 }
       ]
     },
     {
@@ -495,6 +504,7 @@ const symptom = {
       fields: [
         {
           path: 'faq.items', label: 'Вопросы и ответы', type: 'list', itemTitle: 'q',
+          addable: true, newItem: NEW_FAQ_SEO, min: 1,
           fields: [
             { key: 'q', label: 'Вопрос', type: 'text', max: 70 },
             { key: 'a', label: 'Ответ на странице', type: 'textarea', max: 400, md: true },

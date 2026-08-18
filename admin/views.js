@@ -12,22 +12,32 @@ function get(obj, path) {
 
 /* ── Разворачивание схемы в конкретные пути ────────────── */
 
-/** Возвращает {html, paths} для одного поля схемы при текущих данных. */
+/** Возвращает {html, paths, lists} для одного поля схемы при текущих данных.
+    lists — списки, которым разрешено добавление и удаление элементов. */
 function field(def, data, base) {
   const path = base ? base + '.' + def.path : def.path;
   if (def.type === 'list') return list(def, data, path);
 
   const value = get(data, path);
-  return { html: input(def, path, value), paths: [path] };
+  return { html: input(def, path, value), paths: [path], lists: [] };
 }
 
 function list(def, data, path) {
   const arr = get(data, path) || [];
   const paths = [];
+  const lists = [];
   const parts = [];
 
+  if (def.addable) {
+    lists.push({ path, newItem: def.newItem, min: def.min || 0, label: def.label });
+  }
+
+  const addBtn = def.addable
+    ? `<button class="mini mini--add" type="button" data-add="${escAttr(path)}">+ Добавить</button>`
+    : '';
+
   parts.push(`<div class="list">
-    <div class="list__head">${esc(def.label)}<span class="list__n">${arr.length} шт.</span></div>
+    <div class="list__head">${esc(def.label)}<span class="list__n">${arr.length} шт.</span>${addBtn}</div>
     ${def.note ? `<p class="hint hint--block">${esc(def.note)}</p>` : ''}`);
 
   arr.forEach((item, i) => {
@@ -36,8 +46,13 @@ function list(def, data, path) {
     if (def.simple) title = 'Абзац ' + (i + 1);
     else title = String(item[def.itemTitle] || '').slice(0, 70) || 'Пункт ' + (i + 1);
 
+    const canDel = def.addable && arr.length > (def.min || 0);
+    const delBtn = canDel
+      ? `<button class="mini mini--del" type="button" data-del="${escAttr(path)}" data-i="${i}" title="Удалить">Удалить</button>`
+      : '';
+
     parts.push(`<details class="item"${i < 2 ? ' open' : ''}>
-      <summary><span class="item__n">${i + 1}</span>${esc(title)}</summary>
+      <summary><span class="item__n">${i + 1}</span><span class="item__ttl">${esc(title)}</span>${delBtn}</summary>
       <div class="item__body">`);
 
     if (def.simple) {
@@ -50,13 +65,14 @@ function list(def, data, path) {
         const r = field(subDef, data, itemPath);
         parts.push(r.html);
         r.paths.forEach(p => paths.push(p));
+        (r.lists || []).forEach(l => lists.push(l));
       }
     }
     parts.push(`</div></details>`);
   });
 
   parts.push('</div>');
-  return { html: parts.join('\n'), paths };
+  return { html: parts.join('\n'), paths, lists };
 }
 
 function input(def, path, value) {
@@ -91,19 +107,23 @@ function input(def, path, value) {
 /** Поля одной группы — используется и списком, и панелью правки блока. */
 function groupFields(g, data) {
   const paths = [];
+  const lists = [];
   const inner = g.fields.map(f => {
     const r = field(f, data, '');
     r.paths.forEach(p => paths.push(p));
+    (r.lists || []).forEach(l => lists.push(l));
     return r.html;
   }).join('\n');
-  return { inner, paths };
+  return { inner, paths, lists };
 }
 
 function editor(schema, data, opts) {
   const allPaths = [];
+  const allLists = [];
   const groups = schema.groups.map(g => {
     const r = groupFields(g, data);
     r.paths.forEach(p => allPaths.push(p));
+    r.lists.forEach(l => allLists.push(l));
     return `<section class="grp">
       <h2 class="grp__t">${esc(g.title)}</h2>
       ${g.note ? `<p class="hint hint--block">${esc(g.note)}</p>` : ''}
@@ -111,7 +131,7 @@ function editor(schema, data, opts) {
     </section>`;
   }).join('\n');
 
-  return { html: groups, paths: allPaths };
+  return { html: groups, paths: allPaths, lists: allLists };
 }
 
 /** Панель правки одного блока: только его поля, без остальной страницы. */
@@ -123,7 +143,8 @@ function blockPanel(schema, data, groupKey) {
     title: g.title,
     note: g.note || '',
     html: r.inner,
-    paths: r.paths
+    paths: r.paths,
+    lists: r.lists
   };
 }
 
