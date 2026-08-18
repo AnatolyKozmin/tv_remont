@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: заменить example.ru на реальный домен
+Sitemap: https://example.ru/sitemap.xml

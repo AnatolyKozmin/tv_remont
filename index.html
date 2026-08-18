@@ -3,435 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ремонт телевизоров в Москве на дому — выезд сегодня, гарантия 12 месяцев</title>
-<meta name="description" content="Ремонт телевизоров на дому в Москве и 20 км за МКАД. Диагностика и выезд — 0 ₽, оплата после ремонта, гарантия 12 месяцев. Подсветка, блок питания, матрица, звук. Приеду в день обращения.">
-<meta name="theme-color" content="#E4E1D8">
-<link rel="canonical" href="https://example.ru/"><!-- TODO: домен -->
+<title>Ремонт телевизоров в Москве на дому — сервисный центр «Кадр»</title>
+<meta name="description" content="Сервисный центр «Кадр»: ремонт телевизоров на дому в Москве и 20 км за МКАД. Выезд и диагностика 0 ₽, оплата после ремонта, гарантия 12 месяцев. Подсветка, блок питания, матрица, звук, Smart TV.">
+<meta name="theme-color" content="#E6E5E0">
+<link rel="canonical" href="https://example.ru/">
 
 <!--
   ═══════════════════════════════════════════════════════════════
-  TODO перед публикацией — заменить по всему файлу поиском:
-    +7 (000) 000-00-00   → реальный номер (текст, 5 мест)
-    70000000000          → номер цифрами (tel:, wa.me, JSON-LD)
-    t.me/masterkadr      → реальный ник в Telegram
-    ИНН 000000000000     → реальный ИНН самозанятого
-    example.ru           → домен
-    Блок «Отзывы»        → вставить настоящие отзывы вместо заглушек
-    Стаж мастера         → в разделе «Почему можно доверять», помечено TODO
-    Адрес мастерской     → в JSON-LD и в подвале, помечено TODO
+  TODO перед публикацией — заменить по всем файлам:
+    +7 (000) 000-00-00 → номер текстом   |  70000000000 → номер цифрами
+    t.me/servicekadr   → ник в Telegram  |  example.ru  → домен
+    ИНН 0000000000 / ОГРН 0000000000000  → реквизиты
+    Адрес мастерской (в подвале и JSON-LD)
+    Отзывы — заглушки TODO на главной
+    Отправка формы — TODO в assets/site.js
   ═══════════════════════════════════════════════════════════════
 -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
-
-<style>
-/* ─── Токены ─────────────────────────────────────────────── */
-:root{
-  --housing:#E4E1D8;   /* пластик корпуса */
-  --housing-2:#DCD8CD; /* чередующаяся секция */
-  --ink:#191A17;
-  --muted:#55574F;
-  --rule:#C6C2B6;
-  --panel:#16181A;     /* выключенная матрица */
-  --panel-2:#0C0D0E;
-  --glow:#7FD8F5;      /* отсвет подсветки — только на тёмном */
-  --signal:#C4362B;    /* кнопки — только на светлом */
-  --signal-ink:#A32A20;/* тот же красный, но для текста */
-  --wrap:68rem;
-  --disp:"Unbounded","Segoe UI",system-ui,sans-serif;
-  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,"SF Mono",Menlo,monospace;
-}
-
-/* ─── База ───────────────────────────────────────────────── */
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--housing);color:var(--ink);
-  font:400 17px/1.55 var(--body);
-  padding-bottom:calc(68px + env(safe-area-inset-bottom));
-  overflow-x:hidden;
-}
-img,svg{max-width:100%;display:block}
-h1,h2,h3{margin:0;font-family:var(--disp);font-weight:900;letter-spacing:-.02em;line-height:1.02}
-p{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
-a{color:var(--signal-ink)}
-:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:2px}
-
-.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:20px}
-.sec{padding-block:56px}
-.sec--alt{background:var(--housing-2);border-block:1px solid var(--rule)}
-.eyebrow{
-  font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:14px;
-}
-.h2{font-size:clamp(27px,6.4vw,42px);margin-bottom:10px}
-.lede{color:var(--muted);max-width:46ch;margin-bottom:30px}
-
-/* ─── Шапка ──────────────────────────────────────────────── */
-.top{border-bottom:1px solid var(--rule)}
-.top__in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.logo{font:700 19px/1 var(--disp);letter-spacing:.16em;text-decoration:none;color:var(--ink)}
-.top__tel{font:700 15px/1 var(--mono);text-decoration:none;color:var(--ink);white-space:nowrap}
-.top__tel:hover{color:var(--signal-ink)}
-
-/* ─── Первый экран ───────────────────────────────────────── */
-.hero{padding-block:36px 52px}
-.hero h1{font-size:clamp(36px,10.4vw,68px)}
-.hero__sub{font-size:clamp(18px,4.4vw,22px);margin-top:16px;max-width:24ch}
-.hero__geo{
-  font:700 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted);margin-top:18px;
-}
-.hero__geo b{color:var(--ink);font-weight:700}
-
-/* ─── СИГНАТУРА: экран-диагност ──────────────────────────── */
-.tv{margin-top:28px}
-.tv__body{
-  background:var(--panel);border-radius:10px;padding:9px 9px 0;
-  box-shadow:0 18px 40px -22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
-}
-.screen{
-  position:relative;aspect-ratio:16/9;border-radius:3px;overflow:hidden;
-  background:var(--panel-2);touch-action:pan-y;
-}
-.screen__l{position:absolute;inset:0;opacity:0;transition:opacity .24s ease}
-.screen__l.is-on{opacity:1}
-
-/* базовая «картинка» на матрице */
-.pic{
-  background:
-    radial-gradient(circle 46px at 76% 26%, #FFF3CE 0 55%, #FFCE63 62%, rgba(255,206,99,0) 64%),
-    radial-gradient(140% 62% at 22% 104%, #23503C 0 46%, rgba(35,80,60,0) 47%),
-    radial-gradient(120% 58% at 88% 106%, #1B3E31 0 44%, rgba(27,62,49,0) 45%),
-    linear-gradient(#123A63 0%, #2E6E9C 40%, #79ADC4 55%, #24503E 55%, #16301F 100%);
-}
-/* тёмная вуаль + пятно фонарика */
-.veil{
-  background:radial-gradient(circle 88px at var(--fx,50%) var(--fy,50%),
-    rgba(0,0,0,.06) 0%, rgba(0,0,0,.62) 58%, rgba(0,0,0,.94) 100%);
-}
-/* полосы на матрице */
-.stripes{
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.92) 0 14px, rgba(0,0,0,0) 14px 100%) 38% 0/100% 100% no-repeat,
-    repeating-linear-gradient(90deg,
-      rgba(0,0,0,.86) 0 2px, rgba(0,0,0,0) 2px 13px,
-      rgba(255,64,64,.5) 13px 15px, rgba(0,0,0,0) 15px 34px,
-      rgba(0,0,0,.7) 34px 37px, rgba(0,0,0,0) 37px 58px,
-      rgba(120,255,255,.42) 58px 59px, rgba(0,0,0,0) 59px 91px);
-}
-/* неравномерная подсветка */
-.clouds{
-  background:
-    radial-gradient(64% 74% at 4% 100%, rgba(255,250,235,.5), rgba(255,255,255,0) 62%),
-    radial-gradient(52% 62% at 96% 96%, rgba(255,250,235,.44), rgba(255,255,255,0) 60%),
-    radial-gradient(46% 56% at 50% -6%, rgba(255,250,235,.4), rgba(255,255,255,0) 62%),
-    radial-gradient(30% 40% at 78% 30%, rgba(255,250,235,.28), rgba(255,255,255,0) 64%);
-}
-.black{background:#000}
-
-/* индикатор питания на нижней рамке */
-.tv__chin{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:9px 6px 10px;
-}
-.tv__mark{font:700 10px/1 var(--disp);letter-spacing:.34em;color:#8A9195}
-.led{width:7px;height:7px;border-radius:50%;background:#2A3034;flex:none}
-.tv[data-state="off"] .led{background:var(--signal);animation:blink 2.4s steps(1,end) infinite}
-@keyframes blink{0%,88%{opacity:.25}90%,100%{opacity:1}}
-
-/* полоски звука */
-.bars{display:flex;align-items:flex-end;gap:5px;height:100%;padding:0 12% 9%;}
-.bars i{flex:1;background:var(--glow);border-radius:1px;height:14%;transform-origin:bottom;
-  animation:vu 1.05s ease-in-out infinite alternate}
-.bars i:nth-child(2){animation-duration:.72s}.bars i:nth-child(3){animation-duration:1.3s}
-.bars i:nth-child(4){animation-duration:.86s}.bars i:nth-child(5){animation-duration:1.15s}
-.bars i:nth-child(6){animation-duration:.66s}.bars i:nth-child(7){animation-duration:1.4s}
-.bars i:nth-child(8){animation-duration:.94s}.bars i:nth-child(9){animation-duration:1.22s}
-@keyframes vu{from{transform:scaleY(1)}to{transform:scaleY(5.5)}}
-.bars__note{position:absolute;left:0;right:0;top:38%;text-align:center;
-  font:700 11px/1 var(--mono);letter-spacing:.18em;color:#8A9195;text-transform:uppercase}
-
-/* «нет звука» */
-.mute{display:grid;place-items:center}
-.mute svg{width:19%;max-width:96px;height:auto;color:var(--glow);filter:drop-shadow(0 2px 12px rgba(0,0,0,.6))}
-
-/* «не ловит Wi-Fi» */
-.wifi{display:grid;place-items:center;background:rgba(0,0,0,.72);gap:12px;grid-auto-flow:row}
-.spin{width:44px;height:44px;border-radius:50%;border:3px solid #2F3538;border-top-color:var(--glow);
-  animation:spin 1.1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.wifi span{font:700 12px/1 var(--mono);letter-spacing:.16em;color:#8A9195}
-
-/* подсказка «проведи пальцем» */
-.hint{
-  position:absolute;left:50%;bottom:9%;transform:translateX(-50%);
-  font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
-  color:var(--glow);background:rgba(0,0,0,.55);padding:7px 11px;border-radius:20px;
-  white-space:nowrap;pointer-events:none;
-}
-
-/* ─── Чипы симптомов ─────────────────────────────────────── */
-.chips{
-  display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:4px;
-  scrollbar-width:none;-ms-overflow-style:none;
-}
-.chips::-webkit-scrollbar{display:none}
-.chip{
-  flex:none;font:600 15px/1 var(--body);color:var(--ink);
-  background:transparent;border:1px solid var(--rule);border-radius:22px;
-  padding:11px 15px;cursor:pointer;white-space:nowrap;
-  transition:background .12s ease,border-color .12s ease,color .12s ease;
-}
-.chip:hover{border-color:var(--ink)}
-.chip[aria-selected="true"]{background:var(--panel);border-color:var(--panel);color:#fff}
-.chip[aria-selected="true"]:focus-visible{outline-color:var(--ink)}
-
-/* ─── Диагноз под экраном ────────────────────────────────── */
-.dx{margin-top:20px;border-top:1px solid var(--rule);padding-top:18px}
-.dx__k{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.dx__t{font-family:var(--disp);font-weight:700;font-size:clamp(19px,4.6vw,24px);
-  letter-spacing:-.01em;margin:9px 0 8px;line-height:1.14}
-.dx__p{color:var(--muted);max-width:52ch}
-.dx__price{font:700 16px/1 var(--mono);margin-top:12px}
-
-/* ─── Форма ──────────────────────────────────────────────── */
-.form{margin-top:30px;max-width:30rem}
-.form__lab{display:block;font-weight:600;margin-bottom:8px}
-.field{
-  width:100%;font:700 20px/1 var(--mono);color:var(--ink);
-  background:#F2F0EA;border:1px solid var(--rule);border-radius:6px;padding:16px 15px;
-}
-.field:focus{border-color:var(--ink);outline-offset:1px}
-.btn{
-  display:block;width:100%;margin-top:10px;cursor:pointer;
-  font:700 17px/1 var(--body);color:#fff;background:var(--signal);
-  border:0;border-radius:6px;padding:18px 20px;text-align:center;text-decoration:none;
-  transition:background .12s ease;
-}
-.btn:hover{background:#A9291F}
-.btn--ghost{color:var(--ink);background:transparent;border:1px solid var(--ink)}
-.btn--ghost:hover{background:rgba(0,0,0,.06)}
-.form__note{color:var(--muted);font-size:15px;margin-top:12px}
-.form__err{color:var(--signal-ink);font-weight:600;font-size:15px;margin-top:10px}
-.form__ok{
-  border:1px solid var(--ink);border-radius:6px;padding:20px;background:#F2F0EA;
-}
-.form__ok b{display:block;font-family:var(--disp);font-size:20px;margin-bottom:8px}
-[hidden]{display:none !important}
-
-/* ─── Цены ───────────────────────────────────────────────── */
-.prices{border-top:1px solid var(--rule)}
-.price{border-bottom:1px solid var(--rule);padding-block:18px}
-.price__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
-.price__name{font-family:var(--body);font-weight:700;font-size:17px;letter-spacing:0}
-.price__val{font:700 16px/1 var(--mono);white-space:nowrap}
-.price__bar{height:8px;border-radius:2px;margin:12px 0 9px;
-  background:linear-gradient(90deg,
-    var(--rule) 0 var(--a), var(--ink) var(--a) var(--b), var(--rule) var(--b) 100%)}
-.price__note{font-size:15px;color:var(--muted)}
-.scale{display:flex;justify-content:space-between;
-  font:700 11px/1 var(--mono);color:var(--muted);margin-top:12px}
-.prices__after{margin-top:26px;display:grid;gap:12px}
-.prices__after p{max-width:56ch}
-
-/* ─── Как проходит ремонт ────────────────────────────────── */
-.steps{display:grid;gap:0}
-.step{display:grid;grid-template-columns:auto 1fr;gap:16px;
-  padding-block:22px;border-top:1px solid var(--rule)}
-.step:last-child{border-bottom:1px solid var(--rule)}
-.step__n{font:900 15px/1 var(--disp);color:var(--muted);padding-top:5px}
-.step__t{font-family:var(--body);font-weight:700;font-size:18px;letter-spacing:0;margin-bottom:6px}
-.step__p{color:var(--muted);max-width:52ch}
-
-/* ─── Доверие ────────────────────────────────────────────── */
-.trust{display:grid;gap:22px}
-.trust__t{font-family:var(--body);font-weight:700;font-size:18px;letter-spacing:0;margin-bottom:6px}
-.trust__p{color:var(--muted);max-width:54ch}
-
-/* ─── Бренды ─────────────────────────────────────────────── */
-.brands{font:700 15px/2.1 var(--mono);letter-spacing:.02em;max-width:60ch}
-.brands span{color:var(--muted)}
-.kinds{margin-top:26px;display:grid;gap:8px}
-.kinds div{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
-.kinds b{font:700 12px/1.7 var(--mono);letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);min-width:9ch}
-.kinds p{max-width:48ch}
-
-/* ─── Отзывы ─────────────────────────────────────────────── */
-.todo{
-  border:1px dashed var(--muted);border-radius:6px;padding:20px;color:var(--muted);
-}
-.todo b{display:block;font:700 11px/1 var(--mono);letter-spacing:.14em;
-  text-transform:uppercase;margin-bottom:10px;color:var(--signal-ink)}
-.reviews{display:grid;gap:14px}
-
-/* ─── Зона выезда ────────────────────────────────────────── */
-.area{display:grid;gap:16px}
-.area__row{display:grid;grid-template-columns:1fr;gap:4px;
-  padding-block:14px;border-top:1px solid var(--rule)}
-.area__k{font:700 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.area__v{max-width:56ch}
-
-/* ─── FAQ ────────────────────────────────────────────────── */
-.faq{border-top:1px solid var(--rule)}
-.q{border-bottom:1px solid var(--rule)}
-.q summary{
-  cursor:pointer;list-style:none;padding-block:18px;padding-right:30px;position:relative;
-  font-weight:700;font-size:17px;
-}
-.q summary::-webkit-details-marker{display:none}
-.q summary::after{
-  content:"+";position:absolute;right:2px;top:16px;
-  font:700 22px/1 var(--mono);color:var(--muted);
-}
-.q[open] summary::after{content:"–"}
-.q__a{color:var(--muted);padding-bottom:20px;max-width:58ch}
-
-/* ─── Подвал ─────────────────────────────────────────────── */
-.foot{background:var(--panel);color:#C9CDCF;padding-block:44px}
-.foot a{color:#fff}
-.foot .logo{color:#fff}
-.foot__tel{
-  display:inline-block;font:900 clamp(26px,7vw,38px)/1 var(--disp);
-  color:#fff;text-decoration:none;margin:18px 0 6px;letter-spacing:-.02em;
-}
-.foot__tel:hover{color:var(--glow)}
-.foot__msg{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 26px}
-.msg{
-  display:inline-block;text-decoration:none;color:#fff;
-  border:1px solid #3A4145;border-radius:22px;padding:11px 17px;font-weight:600;font-size:15px;
-}
-.msg:hover{border-color:var(--glow);color:var(--glow)}
-.foot__meta{display:grid;gap:8px;font-size:15px;color:#8D9498;
-  border-top:1px solid #2A3034;padding-top:22px}
-.foot :focus-visible{outline-color:var(--glow)}
-
-/* ─── Липкая полоса звонка (моб.) ────────────────────────── */
-.dock{
-  position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;
-  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(228,225,216,.94);backdrop-filter:blur(8px);
-  border-top:1px solid var(--rule);
-}
-.dock a{flex:1;margin:0;padding:15px 10px;font-size:16px}
-
-/* ─── Планшет / десктоп ──────────────────────────────────── */
-@media (min-width:760px){
-  body{padding-bottom:0}
-  .dock{display:none}
-  .sec{padding-block:84px}
-  .hero{padding-block:56px 76px}
-  .trust{grid-template-columns:1fr 1fr;gap:30px 44px}
-  .reviews{grid-template-columns:repeat(3,1fr)}
-  .area__row{grid-template-columns:11rem 1fr;gap:20px}
-  .step{grid-template-columns:4rem 1fr;gap:22px}
-  .foot__meta{grid-template-columns:repeat(2,1fr)}
-}
-@media (min-width:1000px){
-  /* Слева — заголовок и форма, справа — экран во всю высоту.
-     На мобильном порядок остаётся: заголовок → экран → форма. */
-  .hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
-    column-gap:56px;align-items:start}
-  .hero__head{grid-column:1;grid-row:1}
-  .hero__form{grid-column:1;grid-row:2}
-  .hero__tv{grid-column:2;grid-row:1 / span 2}
-  .tv{margin-top:0}
-  .hero h1{font-size:60px}
-  .prices__list{max-width:52rem}
-}
-
-/* ─── Меньше движения ────────────────────────────────────── */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
-    transition-duration:.001ms !important}
-  .bars i{height:46%}
-  .tv[data-state="off"] .led{opacity:1}
-}
-</style>
+<link rel="stylesheet" href="/assets/style.css?v=2">
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"LocalBusiness",
-  "@id":"https://example.ru/#kadr",
-  "name":"Кадр — ремонт телевизоров",
-  "description":"Ремонт телевизоров на дому в Москве и в 20 км за МКАД. Диагностика и выезд бесплатно, оплата после ремонта, гарантия 12 месяцев.",
-  "url":"https://example.ru/",
-  "telephone":"+70000000000",
-  "priceRange":"2000-45000 RUB",
-  "currenciesAccepted":"RUB",
-  "paymentAccepted":"Наличные, банковская карта, перевод",
-  "image":"https://example.ru/og.jpg",
-  "address":{
-    "@type":"PostalAddress",
-    "addressLocality":"Москва",
-    "addressCountry":"RU",
-    "streetAddress":"TODO: адрес мастерской"
-  },
+  "@context":"https://schema.org","@type":"LocalBusiness","@id":"https://example.ru/#kadr",
+  "name":"Сервисный центр «Кадр»",
+  "description":"Ремонт телевизоров на дому в Москве и в 20 км за МКАД. Выезд и диагностика бесплатно, оплата после ремонта, гарантия 12 месяцев.",
+  "url":"https://example.ru/","telephone":"+70000000000",
+  "priceRange":"2000-45000 RUB","currenciesAccepted":"RUB",
+  "paymentAccepted":"Наличные, банковская карта, перевод, безналичный расчёт",
+  "address":{"@type":"PostalAddress","addressLocality":"Москва","addressCountry":"RU","streetAddress":"TODO: адрес мастерской"},
   "areaServed":[
-    {"@type":"City","name":"Москва"},
-    {"@type":"City","name":"Химки"},
-    {"@type":"City","name":"Реутов"},
-    {"@type":"City","name":"Люберцы"},
-    {"@type":"City","name":"Мытищи"},
-    {"@type":"City","name":"Балашиха"},
-    {"@type":"City","name":"Красногорск"},
-    {"@type":"City","name":"Одинцово"},
-    {"@type":"City","name":"Котельники"},
-    {"@type":"City","name":"Видное"}
-  ],
-  "openingHoursSpecification":[{
-    "@type":"OpeningHoursSpecification",
+    {"@type":"City","name":"Москва"},{"@type":"City","name":"Химки"},{"@type":"City","name":"Реутов"},
+    {"@type":"City","name":"Люберцы"},{"@type":"City","name":"Мытищи"},{"@type":"City","name":"Балашиха"},
+    {"@type":"City","name":"Красногорск"},{"@type":"City","name":"Одинцово"},{"@type":"City","name":"Котельники"},
+    {"@type":"City","name":"Видное"}],
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification",
     "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-    "opens":"08:00","closes":"22:00"
-  }],
-  "makesOffer":[
-    {"@type":"Offer","name":"Замена светодиодной подсветки",
-     "priceSpecification":{"@type":"PriceSpecification","minPrice":4500,"maxPrice":12000,"priceCurrency":"RUB"}},
-    {"@type":"Offer","name":"Ремонт блока питания",
-     "priceSpecification":{"@type":"PriceSpecification","minPrice":2500,"maxPrice":6000,"priceCurrency":"RUB"}},
-    {"@type":"Offer","name":"Замена матрицы",
-     "priceSpecification":{"@type":"PriceSpecification","minPrice":15000,"maxPrice":45000,"priceCurrency":"RUB"}}
-  ]
+    "opens":"08:00","closes":"22:00"}]
 }
 </script>
 </head>
-
 <body>
 
 <header class="top">
-  <div class="wrap top__in">
-    <a class="logo" href="#top">КАДР</a>
-    <a class="top__tel" href="tel:+70000000000">+7 (000) 000-00-00</a>
+  <div class="wrap">
+    <div class="top__in">
+      <a class="logo" href="/"><b>КАДР</b><span>Сервисный центр</span></a>
+      <a class="top__tel" href="tel:+70000000000">+7 (000) 000-00-00</a>
+    </div>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="/" aria-current="page">Главная</a>
+      <a href="#simptomy">Неисправности</a>
+      <a href="/ceny/">Цены</a>
+      <a href="#kak">Как работаем</a>
+      <a href="#garantiya">Гарантия</a>
+      <a href="#zona">Зона выезда</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
   </div>
 </header>
 
-<main id="top">
+<main>
 
-<!-- ── 1. Первый экран ─────────────────────────────────── -->
-<section class="wrap hero">
+<!-- ── Первый экран ─────────────────────────────────────── -->
+<section class="wrap hero hero--home">
  <div class="hero__grid">
   <div class="hero__head">
-    <h1>Телевизор<br>не показывает?</h1>
-    <p class="hero__sub">Ремонт телевизоров в Москве на дому. Приеду сегодня.</p>
+    <!-- Пробел перед <br> обязателен: на десктопе перенос убирается через CSS,
+         и без него слова склеятся в «Телевизорне». -->
+    <h1>Телевизор <br>не показывает?</h1>
+    <p class="hero__sub">Сервисный центр «Кадр». Ремонт телевизоров в Москве на дому — инженер приедет сегодня.</p>
     <p class="hero__geo">
       <b>Москва в пределах МКАД и 20 км за МКАД</b><br>
       Выезд и диагностика — 0 ₽ · Оплата после ремонта
     </p>
   </div>
 
-  <!-- СИГНАТУРА: экран-диагност -->
+  <!-- Экран-диагност: выбор неисправности -->
   <div class="hero__tv">
     <div class="tv" id="tv" data-state="sound">
       <div class="tv__body">
         <div class="screen" id="screen" role="img" aria-label="Экран телевизора показывает выбранную неисправность">
-          <div class="screen__l pic"   data-for="stripes dark mute clouds"></div>
-          <div class="screen__l black" data-for="off sound wifi"></div>
+          <div class="screen__l pic"     data-for="stripes dark mute clouds"></div>
+          <div class="screen__l black"   data-for="off sound wifi"></div>
           <div class="screen__l stripes" data-for="stripes"></div>
           <div class="screen__l clouds"  data-for="clouds"></div>
           <div class="screen__l veil" id="veil" data-for="dark"></div>
@@ -456,174 +112,169 @@ a{color:var(--signal-ink)}
         </div>
       </div>
 
-      <!-- Чипы -->
       <div class="chips" role="tablist" aria-label="Что происходит с телевизором">
         <button class="chip" role="tab" type="button" aria-controls="dx" data-s="off">Не включается</button>
         <button class="chip" role="tab" type="button" aria-controls="dx" data-s="sound" aria-selected="true">Есть звук, нет изображения</button>
         <button class="chip" role="tab" type="button" aria-controls="dx" data-s="stripes">Полосы на экране</button>
         <button class="chip" role="tab" type="button" aria-controls="dx" data-s="dark">Видно только под фонариком</button>
         <button class="chip" role="tab" type="button" aria-controls="dx" data-s="mute">Нет звука</button>
-        <button class="chip" role="tab" type="button" aria-controls="dx" data-s="wifi">Не ловит Wi-Fi</button>
+        <button class="chip" role="tab" type="button" aria-controls="dx" data-s="wifi">Не работает Smart TV</button>
         <button class="chip" role="tab" type="button" aria-controls="dx" data-s="clouds">Пятна и засветы</button>
       </div>
 
-      <!-- Диагноз -->
       <div class="dx" id="dx" role="tabpanel" aria-live="polite">
         <p class="dx__k">Скорее всего</p>
         <h2 class="dx__t" id="dx-t"></h2>
         <p class="dx__p" id="dx-p"></p>
         <p class="dx__price" id="dx-price"></p>
-        <button class="btn btn--ghost" type="button" id="pick" style="max-width:22rem">Это моя поломка</button>
+        <a class="dx__go" id="dx-go" href="/simptomy/net-izobrazheniya/">Подробно →</a>
       </div>
     </div>
   </div>
 
   <div class="hero__form">
-    <!-- Форма: одно поле -->
     <form class="form" id="lead" novalidate>
-      <label class="form__lab" for="tel">Оставьте телефон — перезвоню за 10 минут</label>
+      <label class="form__lab" for="tel">Оставьте телефон — диспетчер перезвонит за 10 минут</label>
       <input class="field" id="tel" name="tel" type="tel" inputmode="tel"
-             autocomplete="tel" placeholder="+7 (___) ___-__-__"
-             aria-describedby="tel-note">
+             autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-describedby="tel-note">
       <input type="hidden" name="symptom" id="symptom" value="">
-      <button class="btn" type="submit">Вызвать мастера</button>
+      <button class="btn" type="submit">Вызвать инженера</button>
       <p class="form__err" id="tel-err" role="alert" hidden></p>
       <p class="form__note" id="tel-note">
-        Или звоните прямо сейчас: <a href="tel:+70000000000">+7 (000) 000-00-00</a>, с 8:00 до 22:00 без выходных.
+        Или звоните: <a href="tel:+70000000000">+7 (000) 000-00-00</a>, ежедневно с 8:00 до 22:00.
       </p>
     </form>
     <div class="form form__ok" id="lead-ok" hidden>
       <b>Заявка принята</b>
-      <p>Перезвоню в течение 10 минут с номера +7 (000) 000-00-00. Если срочно — наберите сами:</p>
+      <p>Диспетчер перезвонит в течение 10 минут с номера +7 (000) 000-00-00. Если срочно — наберите сами:</p>
       <a class="btn" href="tel:+70000000000" style="margin-top:14px">Позвонить</a>
     </div>
   </div>
  </div>
 </section>
 
-<!-- ── 3. Цены ──────────────────────────────────────────── -->
-<section class="sec sec--alt" id="prices">
+<!-- ── Хаб неисправностей ───────────────────────────────── -->
+<section class="sec sec--alt" id="simptomy">
   <div class="wrap">
-    <p class="eyebrow">Цены</p>
-    <h2 class="h2">Вилка «от–до» — и от чего зависит</h2>
-    <p class="lede">Точную сумму называю после диагностики, до начала работ. Дороже названного не станет. Все шкалы — на одной линейке до 45 000 ₽, чтобы было видно реальный масштаб.</p>
+    <p class="eyebrow">Неисправности</p>
+    <h2 class="h2">Найдите свою по тому, что видно на экране</h2>
+    <p class="lede">Шесть состояний, которые закрывают почти все обращения. На каждой странице — что происходит внутри, что можно проверить самому за пару минут и сколько стоит ремонт.</p>
 
-    <ul class="prices prices__list">
-      <li class="price">
-        <div class="price__head"><h3 class="price__name">Замена светодиодной подсветки</h3><span class="price__val">4 500 – 12 000 ₽</span></div>
-        <div class="price__bar" style="--a:10%;--b:26.7%"></div>
-        <p class="price__note">Диагональ 32″ или 75″, две линейки или четыре, и снимается ли матрица целиком.</p>
-      </li>
-      <li class="price">
-        <div class="price__head"><h3 class="price__name">Ремонт блока питания</h3><span class="price__val">2 500 – 6 000 ₽</span></div>
-        <div class="price__bar" style="--a:5.6%;--b:13.3%"></div>
-        <p class="price__note">Вздутые конденсаторы — дешевле всего. Пробитый ключ или замена платы целиком — верх вилки.</p>
-      </li>
-      <li class="price">
-        <div class="price__head"><h3 class="price__name">Плата T-CON</h3><span class="price__val">2 500 – 5 500 ₽</span></div>
-        <div class="price__bar" style="--a:5.6%;--b:12.2%"></div>
-        <p class="price__note">Пропайка выходит дешевле замены, но подходит не всегда — скажу после замеров.</p>
-      </li>
-      <li class="price">
-        <div class="price__head"><h3 class="price__name">Главная плата, разъём HDMI</h3><span class="price__val">3 000 – 7 000 ₽</span></div>
-        <div class="price__bar" style="--a:6.7%;--b:15.6%"></div>
-        <p class="price__note">Замена разъёма — паяльная работа. Замена платы зависит от того, есть ли она в наличии под вашу модель.</p>
-      </li>
-      <li class="price">
-        <div class="price__head"><h3 class="price__name">Звук: усилитель, динамики</h3><span class="price__val">2 000 – 4 500 ₽</span></div>
-        <div class="price__bar" style="--a:4.4%;--b:10%"></div>
-        <p class="price__note">Иногда это вообще прошивка — тогда только нижняя граница.</p>
-      </li>
-      <li class="price">
-        <div class="price__head"><h3 class="price__name">Модуль Wi-Fi</h3><span class="price__val">2 000 – 4 000 ₽</span></div>
-        <div class="price__bar" style="--a:4.4%;--b:8.9%"></div>
-        <p class="price__note">Модуль, антенна или сбитая после обновления прошивка.</p>
-      </li>
-      <li class="price">
-        <div class="price__head"><h3 class="price__name">Замена матрицы</h3><span class="price__val">15 000 – 45 000 ₽</span></div>
-        <div class="price__bar" style="--a:33.3%;--b:100%"></div>
-        <p class="price__note">Самая дорогая деталь в телевизоре. Часто дешевле купить новый — я скажу об этом прямо, а не буду уговаривать.</p>
-      </li>
-    </ul>
-    <div class="scale" aria-hidden="true"><span>0</span><span>15 000 ₽</span><span>30 000 ₽</span><span>45 000 ₽</span></div>
-
-    <div class="prices__after">
-      <p><b>Диагностика — 0 ₽ в любом случае.</b> Не только «бесплатно при ремонте»: если после вскрытия вы решите не чинить, я соберу телевизор обратно и уеду. Платить не нужно.</p>
-      <p>В цену уже входят деталь, работа и выезд. Отдельной строки «за приезд», «за срочность» или «за диагональ» не появится.</p>
+    <div class="cards">
+      <a class="card" href="/simptomy/ne-vklyuchaetsya/">
+        <span class="card__t">Телевизор не включается</span>
+        <span class="card__v">2 500 – 7 000 ₽</span>
+        <span class="card__p">Не реагирует на кнопку, индикатор не горит или мигает. Почти всегда блок питания.</span>
+        <span class="card__go">Открыть →</span>
+      </a>
+      <a class="card" href="/simptomy/net-izobrazheniya/">
+        <span class="card__t">Есть звук, нет изображения</span>
+        <span class="card__v">4 500 – 12 000 ₽</span>
+        <span class="card__p">Чёрный экран, но звук идёт. Под фонариком картинка видна. Сгорела подсветка.</span>
+        <span class="card__go">Открыть →</span>
+      </a>
+      <a class="card" href="/simptomy/polosy-na-ekrane/">
+        <span class="card__t">Полосы и рябь на экране</span>
+        <span class="card__v">2 500 – 45 000 ₽</span>
+        <span class="card__p">Вертикальные, горизонтальные, цветные. По направлению полос понятно, что чинить.</span>
+        <span class="card__go">Открыть →</span>
+      </a>
+      <a class="card" href="/simptomy/net-zvuka/">
+        <span class="card__t">Нет звука</span>
+        <span class="card__v">2 000 – 4 500 ₽</span>
+        <span class="card__p">Изображение в порядке, динамики молчат или хрипят. Усилитель, динамики или настройки.</span>
+        <span class="card__go">Открыть →</span>
+      </a>
+      <a class="card" href="/simptomy/ne-rabotaet-smart-tv/">
+        <span class="card__t">Не работает Smart TV и Wi-Fi</span>
+        <span class="card__v">2 000 – 7 000 ₽</span>
+        <span class="card__p">Не подключается к сети, приложения не грузятся, зависает на заставке.</span>
+        <span class="card__go">Открыть →</span>
+      </a>
+      <a class="card" href="/simptomy/zasvety-i-pyatna/">
+        <span class="card__t">Засветы и пятна на изображении</span>
+        <span class="card__v">3 000 – 8 000 ₽</span>
+        <span class="card__p">Светлые облака по углам, заметные на тёмных сценах. Разошлась оптика подсветки.</span>
+        <span class="card__go">Открыть →</span>
+      </a>
     </div>
+
+    <p class="form__note" style="margin-top:22px">
+      Не нашли своё? Позвоните и опишите словами — <a href="tel:+70000000000">+7 (000) 000-00-00</a>. Диспетчер определит узел по описанию.
+    </p>
   </div>
 </section>
 
-<!-- ── 4. Как проходит ремонт ───────────────────────────── -->
-<section class="sec">
+<!-- ── Как работаем ─────────────────────────────────────── -->
+<section class="sec" id="kak">
   <div class="wrap">
-    <p class="eyebrow">Как проходит ремонт</p>
+    <p class="eyebrow">Как работаем</p>
     <h2 class="h2">Четыре шага, обычно один день</h2>
-    <p class="lede">Порядок всегда такой — и цену вы узнаёте раньше, чем я возьмусь за отвёртку.</p>
+    <p class="lede">Порядок всегда такой, и цену вы узнаёте раньше, чем инженер возьмётся за отвёртку.</p>
 
     <ol class="steps">
       <li class="step"><span class="step__n">01</span><div>
-        <h3 class="step__t">Заявка</h3>
-        <p class="step__p">Звоните или оставляете номер. Спрошу марку, диагональ и что именно происходит с экраном. По описанию уже понятно, какие детали брать с собой — часто это экономит второй выезд.</p>
+        <h3 class="h3">Заявка</h3>
+        <p class="step__p">Диспетчер уточняет марку, диагональ и что происходит с экраном, называет интервал приезда и присваивает заявке номер. По описанию уже понятно, какие детали инженер возьмёт с собой.</p>
       </div></li>
       <li class="step"><span class="step__n">02</span><div>
-        <h3 class="step__t">Диагностика</h3>
-        <p class="step__p">Приезжаю с прибором и запасом ходовых деталей: линейки подсветки, конденсаторы, шлейфы. Разбираю, замеряю, показываю вам сгоревший узел своими глазами. 20–40 минут, 0 ₽.</p>
+        <h3 class="h3">Диагностика</h3>
+        <p class="step__p">Инженер приезжает с прибором и запасом ходовых деталей: линейки подсветки, конденсаторы, шлейфы. Разбирает, замеряет и показывает сгоревший узел вам. 20–40 минут, 0 ₽.</p>
       </div></li>
       <li class="step"><span class="step__n">03</span><div>
-        <h3 class="step__t">Согласование цены</h3>
-        <p class="step__p">Называю итоговую сумму и срок. Если она вам не подходит — собираю телевизор в исходное состояние и уезжаю. Вы ничего не должны, и я не обижаюсь.</p>
+        <h3 class="h3">Согласование цены</h3>
+        <p class="step__p">Итоговая сумма и срок называются до начала работ и фиксируются в заказ-наряде. Не подходит — инженер собирает телевизор в исходное состояние и уезжает, вы ничего не должны.</p>
       </div></li>
       <li class="step"><span class="step__n">04</span><div>
-        <h3 class="step__t">Ремонт</h3>
-        <p class="step__p">Меняю или паяю, собираю, проверяю не «включился — и ладно», а час на реальном сигнале, со звуком и Wi-Fi. Отдаю договор с гарантией и чек. Платите после этого.</p>
+        <h3 class="h3">Ремонт</h3>
+        <p class="step__p">Замена или пайка, сборка, проверка час на реальном сигнале — со звуком и сетью, а не «включился и ладно». Заказ-наряд с гарантией и чек остаются у вас. Оплата после этого.</p>
       </div></li>
     </ol>
   </div>
 </section>
 
-<!-- ── 5. Почему можно доверять ─────────────────────────── -->
-<section class="sec sec--alt">
+<!-- ── Гарантия ─────────────────────────────────────────── -->
+<section class="sec sec--alt" id="garantiya">
   <div class="wrap">
-    <p class="eyebrow">Почему можно доверять</p>
+    <p class="eyebrow">Гарантия и документы</p>
     <h2 class="h2">Проверяемые вещи, а не обещания</h2>
     <p class="lede">Каждый пункт можно потребовать предъявить прямо на месте.</p>
 
     <div class="trust">
       <div>
-        <h3 class="trust__t">Гарантия 12 месяцев — письменно</h3>
-        <p class="trust__p">На работу и на установленную деталь. В договоре, а не «на словах». Сломается то же самое — приеду и переделаю бесплатно; не смогу починить повторно — верну деньги за работу.</p>
+        <h3 class="h3">12 месяцев письменно</h3>
+        <p class="trust__p">Гарантия на работу и установленную деталь — в заказ-наряде, а не на словах. Та же неисправность в течение года: приезжаем и переделываем бесплатно. Не устраним повторно — возвращаем деньги за работу.</p>
       </div>
       <div>
-        <h3 class="trust__t">Оплата после ремонта</h3>
-        <p class="trust__p">Деньги беру, когда телевизор работает и вы это видите. Предоплату за детали не прошу: закупаю за свои.</p>
+        <h3 class="h3">Оплата после ремонта</h3>
+        <p class="trust__p">Деньги берём, когда телевизор работает и вы это видите. Предоплату за детали не просим — закупает сервис. Наличные, карта, перевод; для юрлиц — счёт и безналичный расчёт.</p>
       </div>
       <div>
-        <h3 class="trust__t">Чек и договор</h3>
-        <p class="trust__p">Самозанятый, ИНН 000000000000. Чек приходит вам на телефон в момент оплаты — это официальный документ, с ним можно идти куда угодно.</p>
+        <h3 class="h3">Документы на каждый ремонт</h3>
+        <p class="trust__p">Заказ-наряд с перечнем работ и деталей, гарантийный талон, кассовый чек. ИНН 0000000000, ОГРН 0000000000000.</p>
       </div>
       <div>
-        <h3 class="trust__t">Детали новые, старые отдаю вам</h3>
-        <p class="trust__p">Оригинал или заводской аналог. Снятую деталь оставляю вам — так видно, что замена вообще была. Если для вашей модели есть только б/у деталь и она втрое дешевле, спрошу вас и решим вместе.</p>
+        <h3 class="h3">Детали новые, старые отдаём вам</h3>
+        <p class="trust__p">Оригинал или заводской аналог, который штатно ставится в вашу модель. Снятую деталь оставляем вам — так видно, что замена была. Если под модель есть только б/у деталь и она втрое дешевле, спросим и решим вместе.</p>
       </div>
       <div>
-        <h3 class="trust__t">Работаю сам</h3>
-        <p class="trust__p">Без диспетчеров и «мастера от партнёра». Кто взял трубку — тот и приедет, и тот же человек ответит по гарантии через полгода. <!-- TODO: вписать стаж, когда подтвердите цифру --></p>
+        <h3 class="h3">Заявку ведёт один инженер</h3>
+        <p class="trust__p">Кто приехал на диагностику, тот и чинит, и он же выезжает по гарантии через полгода. Заявка не передаётся «партнёру» и не перепродаётся на сторону.</p>
       </div>
       <div>
-        <h3 class="trust__t">Скажу, если чинить не стоит</h3>
-        <p class="trust__p">Ремонт дороже половины цены нового телевизора — это плохая сделка. В таких случаях говорю прямо и не беру денег за диагностику.</p>
+        <h3 class="h3">Скажем, если чинить не стоит</h3>
+        <p class="trust__p">Ремонт дороже половины цены нового телевизора — плохая сделка. В таких случаях говорим прямо и не берём денег за диагностику.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── 6. Бренды и типы ─────────────────────────────────── -->
+<!-- ── Бренды ───────────────────────────────────────────── -->
 <section class="sec">
   <div class="wrap">
-    <p class="eyebrow">Что беру в ремонт</p>
+    <p class="eyebrow">Что берём в ремонт</p>
     <h2 class="h2">Бренды и типы экранов</h2>
-    <p class="lede">Список не рекламный — это то, под что реально есть детали и схемы.</p>
+    <p class="lede">Список не рекламный — это то, под что реально есть детали и сервисная документация.</p>
 
     <p class="brands">
       Samsung · LG · Sony · Philips · Xiaomi · TCL · Hisense · Haier · Panasonic ·
@@ -633,267 +284,115 @@ a{color:var(--signal-ink)}
 
     <div class="kinds">
       <div><b>LED, LCD</b><p>Самый частый случай. Подсветка, блок питания, T-CON — детали есть почти всегда.</p></div>
-      <div><b>QLED, NanoCell, Mini-LED</b><p>Ремонтопригодны так же, как LED. Матрицу меняю редко — обычно дело в подсветке.</p></div>
-      <div><b>OLED</b><p>Платы и блок питания — да. Выгоревшую панель заменить нельзя ни у кого: физика, а не отговорка.</p></div>
-      <div><b>Плазменные</b><p>Буферные платы и Y-SUS чиню, детали ищу под конкретную модель. Сроки дольше.</p></div>
-      <div><b>ЖК с лампами CCFL</b><p>Телевизоры до 2012 года. Ставлю светодиодный комплект взамен ламп — выходит дешевле поиска ламп.</p></div>
-      <div><b>Кинескопные</b><p>Строчная развёртка, питание, звук — беру. Замену кинескопа — нет, это дороже нового телевизора.</p></div>
+      <div><b>QLED, NanoCell</b><p>Ремонтопригодны так же, как LED. Матрицу меняем редко — обычно дело в подсветке.</p></div>
+      <div><b>Mini-LED</b><p>Зон подсветки в разы больше, диагностика дольше, драйверы дороже. Беремся, сроки от двух дней.</p></div>
+      <div><b>OLED</b><p>Платы и блок питания — да. Выгоревшую панель заменить нельзя ни в одном сервисе: физика, а не отговорка.</p></div>
+      <div><b>Плазменные</b><p>Буферные платы и Y-SUS чиним, детали ищем под конкретную модель. Сроки дольше.</p></div>
+      <div><b>ЖК с лампами CCFL</b><p>Телевизоры до 2012 года. Ставим светодиодный комплект взамен ламп — дешевле поиска ламп.</p></div>
+      <div><b>Кинескопные</b><p>Строчная развёртка, питание, звук — берём. Замену кинескопа — нет, это дороже нового телевизора.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ── 7. Отзывы ────────────────────────────────────────── -->
+<!-- ── Отзывы ───────────────────────────────────────────── -->
 <section class="sec sec--alt">
   <div class="wrap">
     <p class="eyebrow">Отзывы</p>
     <h2 class="h2">Что говорят клиенты</h2>
     <p class="lede">Здесь будут настоящие отзывы с Яндекс.Карт и Авито — с именем, датой и моделью телевизора. Выдуманных не будет.</p>
-
     <div class="reviews">
       <div class="todo"><b>TODO — отзыв 1</b>
         <p>Имя, район, модель телевизора, что чинили, дата. Ссылка на источник — Яндекс.Карты или Авито.</p></div>
       <div class="todo"><b>TODO — отзыв 2</b>
-        <p>Лучше короткий и конкретный: «LG 43″, не включался, приехал в тот же вечер, 3 200 ₽».</p></div>
+        <p>Лучше короткий и конкретный: «LG 43″, не включался, приехали в тот же вечер, 3 200 ₽».</p></div>
       <div class="todo"><b>TODO — отзыв 3</b>
         <p>Один отзыв со сложным случаем полезнее трёх восторженных: видно, как решаются проблемы.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ── 8. Зона выезда + FAQ ─────────────────────────────── -->
-<section class="sec">
+<!-- ── Зона выезда и вопросы ────────────────────────────── -->
+<section class="sec" id="zona">
   <div class="wrap">
     <p class="eyebrow">Зона выезда</p>
-    <h2 class="h2">Куда приезжаю</h2>
-
+    <h2 class="h2">Куда приезжаем</h2>
     <div class="area">
-      <div class="area__row">
-        <span class="area__k">В пределах МКАД</span>
-        <p class="area__v">Все округа. Выезд бесплатный, приеду в день заявки, если позвонили до 18:00.</p>
-      </div>
-      <div class="area__row">
-        <span class="area__k">До 20 км за МКАД</span>
-        <p class="area__v">Химки, Реутов, Люберцы, Мытищи, Балашиха, Красногорск, Одинцово, Котельники, Видное и всё, что между ними. Тоже бесплатно.</p>
-      </div>
-      <div class="area__row">
-        <span class="area__k">Дальше</span>
-        <p class="area__v">Приеду, но выезд платный — назову сумму сразу по телефону, до того как вы решите.</p>
-      </div>
-      <div class="area__row">
-        <span class="area__k">Мастерская</span>
-        <p class="area__v">Пайка под микроскопом и ремонт плат — в мастерской. Забираю и привожу обратно сам, бесплатно, обычно за 1–3 дня. <!-- TODO: адрес и метро --></p>
-      </div>
+      <div class="area__row"><span class="area__k">В пределах МКАД</span>
+        <p class="area__v">Все округа. Выезд бесплатный, инженер приезжает в день заявки, если позвонили до 18:00.</p></div>
+      <div class="area__row"><span class="area__k">До 20 км за МКАД</span>
+        <p class="area__v">Химки, Реутов, Люберцы, Мытищи, Балашиха, Красногорск, Одинцово, Котельники, Видное и всё, что между ними. Тоже бесплатно.</p></div>
+      <div class="area__row"><span class="area__k">Дальше</span>
+        <p class="area__v">Приедем, но выезд платный — сумму диспетчер назовёт сразу по телефону, до того как вы решите.</p></div>
+      <div class="area__row"><span class="area__k">Мастерская</span>
+        <p class="area__v">Пайка под микроскопом, реболлинг и ремонт плат — в стационарной мастерской. Забираем и привозим обратно сами, бесплатно, обычно за 1–3 дня. <!-- TODO: адрес и метро --></p></div>
     </div>
+  </div>
+</section>
 
-    <p class="eyebrow" style="margin-top:52px">Вопросы</p>
+<section class="sec sec--alt" id="voprosy">
+  <div class="wrap">
+    <p class="eyebrow">Вопросы</p>
     <h2 class="h2">Что спрашивают чаще всего</h2>
-    <div class="faq" style="margin-top:26px">
+    <div class="faq">
       <details class="q"><summary>Точно бесплатно, если я откажусь от ремонта?</summary>
-        <p class="q__a">Да. Выезд и диагностика — 0 ₽ независимо от вашего решения. Я зарабатываю на ремонте, а не на приезде, поэтому нет смысла брать с вас деньги за отказ.</p></details>
-      <details class="q"><summary>Как быстро приедете?</summary>
-        <p class="q__a">В пределах МКАД — в день обращения при заявке до 18:00. Позже — утром следующего дня. Назову точное время, а не «с 10 до 18»: если опаздываю, звоню сам заранее.</p></details>
+        <p class="q__a">Да. Выезд и диагностика — 0 ₽ независимо от вашего решения. Сервис зарабатывает на ремонте, а не на приезде, поэтому брать деньги за отказ незачем.</p></details>
+      <details class="q"><summary>Как быстро приедет инженер?</summary>
+        <p class="q__a">В пределах МКАД — в день обращения при заявке до 18:00. Позже — утром следующего дня. Диспетчер называет точный интервал, а не «с 10 до 18»; при опоздании звонит заранее сам.</p></details>
       <details class="q"><summary>Почините дома или заберёте телевизор?</summary>
-        <p class="q__a">Восемь поломок из десяти закрываются дома за час-два: подсветка, блок питания, шлейфы, звук. В мастерскую еду только когда нужен микроскоп и паяльная станция — увожу и привожу сам, без доплат.</p></details>
+        <p class="q__a">Восемь поломок из десяти закрываются дома за час-два: подсветка, блок питания, шлейфы, звук. В мастерскую увозим, только когда нужен микроскоп и паяльная станция — доставка в обе стороны бесплатная.</p></details>
       <details class="q"><summary>Какие ставите детали?</summary>
-        <p class="q__a">Новые: оригинал или заводской аналог, который штатно ставится в эту модель. Снятую деталь отдаю вам вместе с чеком — так видно, что замена была.</p></details>
+        <p class="q__a">Новые: оригинал или заводской аналог, который штатно ставится в эту модель. Снятую деталь отдаём вам вместе с заказ-нарядом.</p></details>
       <details class="q"><summary>А если сломается снова?</summary>
-        <p class="q__a">12 месяцев гарантии на работу и деталь, письменно в договоре. Та же неисправность — приезжаю и переделываю бесплатно. Не смогу устранить повторно — возвращаю деньги за работу.</p></details>
+        <p class="q__a">12 месяцев гарантии на работу и деталь, письменно. Та же неисправность — приезжаем и переделываем бесплатно. Не сможем устранить повторно — возвращаем деньги за работу.</p></details>
+      <details class="q"><summary>Работаете с организациями?</summary>
+        <p class="q__a">Да: договор, счёт, акт, безналичный расчёт. Обслуживаем парк техники в офисах, гостиницах и кафе — по нескольким аппаратам сразу выезд планируется на одно окно.</p></details>
       <details class="q"><summary>Сколько лет телевизору — уже поздно чинить?</summary>
-        <p class="q__a">Возраст сам по себе не приговор: подсветка и питание меняются и на десятилетнем аппарате. Приговор — цена. Если ремонт выходит дороже половины стоимости нового, скажу об этом до начала работ.</p></details>
-      <details class="q"><summary>Чините старые кинескопные?</summary>
-        <p class="q__a">Да — развёртка, питание, звук. Но если умер сам кинескоп, ремонт дороже нового телевизора, и я честно об этом скажу, а не буду тянуть деньги за попытки.</p></details>
+        <p class="q__a">Возраст сам по себе не приговор: подсветка и питание меняются и на десятилетнем аппарате. Приговор — цена. Если ремонт дороже половины стоимости нового, скажем об этом до начала работ.</p></details>
       <details class="q"><summary>Как оплатить?</summary>
-        <p class="q__a">После ремонта: наличными, картой или переводом. Чек как самозанятый приходит вам на телефон, договор с гарантией — на руки.</p></details>
+        <p class="q__a">После ремонта: наличными, картой или переводом; юрлицам — по счёту. Чек и заказ-наряд с гарантией остаются у вас.</p></details>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ── 9. Подвал ────────────────────────────────────────── -->
 <footer class="foot">
   <div class="wrap">
-    <p class="logo">КАДР</p>
-    <p style="color:#8D9498;margin-top:6px">Ремонт телевизоров в Москве на дому</p>
+    <a class="logo" href="/"><b>КАДР</b><span>Сервисный центр</span></a>
+    <p style="color:#8D9498;margin-top:10px">Ремонт телевизоров в Москве на дому</p>
 
     <a class="foot__tel" href="tel:+70000000000">+7 (000) 000-00-00</a>
     <p style="color:#8D9498">Ежедневно с 8:00 до 22:00, включая выходные</p>
 
     <div class="foot__msg">
       <a class="msg" href="https://wa.me/70000000000?text=Здравствуйте!%20Телевизор%20" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="msg" href="https://t.me/masterkadr" target="_blank" rel="noopener">Telegram</a>
+      <a class="msg" href="https://t.me/servicekadr" target="_blank" rel="noopener">Telegram</a>
       <a class="msg" href="tel:+70000000000">Позвонить</a>
     </div>
 
+    <nav class="foot__nav" aria-label="Неисправности">
+      <a href="/simptomy/ne-vklyuchaetsya/">Не включается</a>
+      <a href="/simptomy/net-izobrazheniya/">Есть звук, нет изображения</a>
+      <a href="/simptomy/polosy-na-ekrane/">Полосы на экране</a>
+      <a href="/simptomy/net-zvuka/">Нет звука</a>
+      <a href="/simptomy/ne-rabotaet-smart-tv/">Не работает Smart TV</a>
+      <a href="/simptomy/zasvety-i-pyatna/">Засветы и пятна</a>
+      <a href="/ceny/">Все цены</a>
+    </nav>
+
     <div class="foot__meta">
-      <p>Самозанятый, ИНН 000000000000. Чек и договор с гарантией — на каждый ремонт.</p>
+      <p>ООО «Кадр». ИНН 0000000000, ОГРН 0000000000000. Заказ-наряд и гарантийный талон — на каждый ремонт.</p>
       <p>Выезд: Москва в пределах МКАД и 20 км за МКАД. Мастерская — TODO: адрес.</p>
-      <p>Цены на странице — вилки. Итоговая сумма называется после бесплатной диагностики и не меняется по ходу работ. Публичной офертой не является.</p>
+      <p>Цены на сайте — вилки. Итоговая сумма называется после бесплатной диагностики и не меняется по ходу работ. Публичной офертой не является.</p>
     </div>
   </div>
 </footer>
 
-<!-- Липкая полоса звонка (моб.) -->
 <div class="dock">
   <a class="btn" href="tel:+70000000000">Позвонить</a>
   <a class="btn btn--ghost" href="https://wa.me/70000000000?text=Здравствуйте!%20Телевизор%20" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
-<script>
-(function(){
-  'use strict';
-
-  /* ── Данные симптомов ───────────────────────────────── */
-  var DX = {
-    off:{
-      t:'Блок питания',
-      p:'В девяти случаях из десяти это вздутые конденсаторы или пробитый ключ в блоке питания. Реже — дежурное питание на главной плате. Индикатор при этом может гореть, а может не гореть вовсе.',
-      price:'2 500 – 7 000 ₽ · обычно чиню на месте',
-      label:'Не включается'
-    },
-    sound:{
-      t:'Сгорела светодиодная подсветка',
-      p:'Картинка формируется, звук идёт, но подсвечивать матрицу нечем. Проверяется за две минуты фонариком: если в темноте видно изображение — диагноз подтверждён.',
-      price:'4 500 – 12 000 ₽ · зависит от диагонали и числа линеек',
-      label:'Есть звук, нет изображения'
-    },
-    stripes:{
-      t:'Шлейф матрицы или плата T-CON',
-      p:'Вертикальные полосы — обычно отошёл или окислился шлейф. Горизонтальные и «дрожащие» — деградировала плата T-CON. Если полоса одна и цветная, матрица чаще всего цела.',
-      price:'2 500 – 5 500 ₽ · при целой матрице',
-      label:'Полосы на экране'
-    },
-    dark:{
-      t:'Та же подсветка',
-      p:'Экран кажется чёрным, но под фонариком проступает картинка — значит, вся электроника жива, не горят только светодиоды. Это одна из самых частых и самых предсказуемых поломок.',
-      price:'4 500 – 12 000 ₽ · меняю линейки целиком, а не по одному диоду',
-      label:'Видно только под фонариком'
-    },
-    mute:{
-      t:'Усилитель звука или динамики',
-      p:'Чаще всего выгорает микросхема усилителя на главной плате. Иногда виноваты сами динамики, а иногда — прошивка, слетевшая после обновления: тогда ремонт стоит по нижней границе.',
-      price:'2 000 – 4 500 ₽',
-      label:'Нет звука'
-    },
-    wifi:{
-      t:'Модуль Wi-Fi или прошивка',
-      p:'Телевизор видит сети, но не подключается, либо не видит вообще. Причина — модуль, оторвавшаяся антенна или сбой прошивки после автообновления. Начинаю с прошивки: она бесплатна, если дело в ней.',
-      price:'2 000 – 4 000 ₽',
-      label:'Не ловит Wi-Fi'
-    },
-    clouds:{
-      t:'Разошёлся рассеиватель подсветки',
-      p:'Светлые пятна по углам и «облака» на тёмных сценах. Деформировалась рамка или сместились линзы над светодиодами. Матрица разбирается и собирается заново с новыми фиксаторами.',
-      price:'3 000 – 8 000 ₽',
-      label:'Пятна и засветы'
-    }
-  };
-
-  var tv     = document.getElementById('tv');
-  var screen = document.getElementById('screen');
-  var veil   = document.getElementById('veil');
-  var hint   = document.getElementById('hint');
-  var chips  = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  var layers = Array.prototype.slice.call(document.querySelectorAll('.screen__l'));
-  var dxT = document.getElementById('dx-t'),
-      dxP = document.getElementById('dx-p'),
-      dxV = document.getElementById('dx-price');
-  var state = 'sound';
-
-  function render(s){
-    state = s;
-    tv.setAttribute('data-state', s);
-    layers.forEach(function(l){
-      l.classList.toggle('is-on', l.getAttribute('data-for').split(' ').indexOf(s) > -1);
-    });
-    chips.forEach(function(c){
-      var on = c.getAttribute('data-s') === s;
-      c.setAttribute('aria-selected', on ? 'true' : 'false');
-      c.tabIndex = on ? 0 : -1;
-    });
-    hint.hidden = (s !== 'dark');
-    var d = DX[s];
-    dxT.textContent = d.t;
-    dxP.textContent = d.p;
-    dxV.textContent = d.price;
-    screen.setAttribute('aria-label', 'Экран телевизора: ' + d.label + '. ' + d.t);
-  }
-
-  chips.forEach(function(c, i){
-    c.addEventListener('click', function(){ render(c.getAttribute('data-s')); });
-    c.addEventListener('keydown', function(e){
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if(!d) return;
-      e.preventDefault();
-      var n = chips[(i + d + chips.length) % chips.length];
-      n.focus(); render(n.getAttribute('data-s'));
-    });
-  });
-
-  /* ── Фонарик: следует за пальцем и курсором ──────────── */
-  function moveLight(e){
-    if(state !== 'dark') return;
-    var r = screen.getBoundingClientRect();
-    var p = e.touches ? e.touches[0] : e;
-    veil.style.setProperty('--fx', ((p.clientX - r.left) / r.width * 100) + '%');
-    veil.style.setProperty('--fy', ((p.clientY - r.top) / r.height * 100) + '%');
-  }
-  screen.addEventListener('mousemove', moveLight);
-  screen.addEventListener('touchmove', moveLight, {passive:true});
-  screen.addEventListener('touchstart', moveLight, {passive:true});
-
-  render('sound');
-
-  /* ── «Это моя поломка» → в форму ─────────────────────── */
-  var telInput = document.getElementById('tel');
-  document.getElementById('pick').addEventListener('click', function(){
-    document.getElementById('symptom').value = DX[state].label + ' — ' + DX[state].t;
-    telInput.focus({preventScroll:true});
-    telInput.scrollIntoView({block:'center', behavior:'smooth'});
-  });
-
-  /* ── Телефон: мягкая маска ───────────────────────────── */
-  telInput.addEventListener('input', function(){
-    var d = telInput.value.replace(/\D/g,'');
-    if(d[0] === '8') d = '7' + d.slice(1);
-    if(d[0] !== '7') d = '7' + d;
-    d = d.slice(0, 11);
-    var o = '+7';
-    if(d.length > 1) o += ' (' + d.slice(1,4);
-    if(d.length >= 5) o += ') ' + d.slice(4,7);
-    if(d.length >= 8) o += '-' + d.slice(7,9);
-    if(d.length >= 10) o += '-' + d.slice(9,11);
-    telInput.value = o;
-  });
-
-  /* ── Отправка ────────────────────────────────────────── */
-  var form = document.getElementById('lead'),
-      ok   = document.getElementById('lead-ok'),
-      err  = document.getElementById('tel-err');
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var digits = telInput.value.replace(/\D/g,'');
-    if(digits.length !== 11){
-      err.textContent = 'Нужны все 10 цифр номера — тогда я смогу перезвонить.';
-      err.hidden = false;
-      telInput.setAttribute('aria-invalid','true');
-      telInput.focus();
-      return;
-    }
-    err.hidden = true;
-    telInput.removeAttribute('aria-invalid');
-
-    /* TODO: подключить отправку заявки.
-       Поля: tel = +7XXXXXXXXXX, symptom = выбранный симптом.
-       Например: fetch('/lead', {method:'POST', body:new FormData(form)}) */
-
-    form.hidden = true;
-    ok.hidden = false;
-    ok.setAttribute('tabindex','-1');
-    ok.focus();
-  });
-})();
-</script>
+<script src="/assets/site.js?v=2" defer></script>
 </body>
 </html>

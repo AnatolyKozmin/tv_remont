@@ -1,0 +1,12 @@
+{
+  "name": "kadr-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт сервисного центра «Кадр»: статика собирается из content/*.json, правится через админку",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node lib/build.js",
+    "admin": "node admin/server.js",
+    "start": "node admin/server.js"
+  }
+}

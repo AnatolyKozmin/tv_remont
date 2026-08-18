@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Проверка переполнений</title>
+<meta name="robots" content="noindex, nofollow">
+<style>body{font:13px/1.5 monospace;white-space:pre;margin:12px}iframe{position:absolute;left:-99999px;top:0;border:0}</style>
+</head>
+<body>
+<div id="out">измеряю…</div>
+<script>
+/* Служебная страница. Грузит сайт в iframe заданной ширины (тот же origin,
+   поэтому видно вёрстку изнутри) и ищет элементы, вылезающие за свои границы. */
+var WIDTHS = [360, 390, 414, 480, 600, 768, 900, 1000, 1024, 1100, 1200, 1280, 1366, 1440, 1600, 1920, 2200, 2560];
+var PAGES = ['/', '/simptomy/net-izobrazheniya/', '/simptomy/ne-rabotaet-smart-tv/', '/ceny/'];
+var lines = [];
+
+function measure(doc, win, w){
+  var problems = [];
+  var docW = doc.documentElement.clientWidth;
+
+  // 1. Заголовок вылезает за свой контейнер
+  var h1 = doc.querySelector('h1');
+  if (h1) {
+    var head = h1.closest('.hero__head') || h1.parentElement;
+    var hb = h1.getBoundingClientRect(), pb = head.getBoundingClientRect();
+    var cs = win.getComputedStyle(head);
+    var padR = parseFloat(cs.paddingRight) || 0;
+    var over = (h1.scrollWidth) - (head.clientWidth - padR);
+    if (over > 1) problems.push('h1 шире контейнера на ' + over.toFixed(0) + 'px (' +
+      win.getComputedStyle(h1).fontSize + ')');
+    if (hb.right - pb.right > 1) problems.push('h1 правый край выходит на ' + (hb.right - pb.right).toFixed(0) + 'px');
+
+    // Зазор между самой длинной строкой заголовка и левым краем телевизора
+    var tv = doc.querySelector('.hero__tv');
+    // Сравнивать по горизонтали имеет смысл, только когда телевизор стоит
+    // РЯДОМ с заголовком. В одноколоночной раскладке он под ним — там сравнение врёт.
+    if (tv && tv.getBoundingClientRect().top < hb.bottom) {
+      var tb = tv.getBoundingClientRect();
+      var range = doc.createRange(); range.selectNodeContents(h1);
+      var rects = range.getClientRects(), maxRight = 0;
+      for (var k = 0; k < rects.length; k++) maxRight = Math.max(maxRight, rects[k].right);
+      var gap = tb.left - maxRight;
+      if (gap < 0) problems.push('ЗАХОДИТ НА ТЕЛЕВИЗОР на ' + (-gap).toFixed(0) + 'px');
+      else if (gap < 20) problems.push('зазор до телевизора всего ' + gap.toFixed(0) + 'px');
+      else lines.push('       зазор заголовок→телевизор: ' + gap.toFixed(0) + 'px, кегль ' +
+        win.getComputedStyle(h1).fontSize);
+    }
+  }
+
+  // 2. Любой элемент вылезает за ширину документа
+  var all = doc.body.querySelectorAll('*'), worst = null, worstV = 1;
+  for (var i = 0; i < all.length; i++) {
+    var el = all[i], r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    if (win.getComputedStyle(el).position === 'fixed') continue;
+    // .chips и .nav прокручиваются горизонтально — так задумано, это не переполнение
+    if (el.closest('.chips') || el.closest('.nav')) continue;
+    var v = r.right - docW;
+    if (v > worstV) { worstV = v; worst = el; }
+  }
+  if (worst) problems.push('за правый край на ' + worstV.toFixed(0) + 'px: ' +
+    worst.tagName.toLowerCase() + '.' + (worst.className || '').toString().split(' ')[0] +
+    ' «' + (worst.textContent || '').trim().slice(0, 28) + '»');
+
+  return problems;
+}
+
+function run(pi, wi){
+  if (pi >= PAGES.length) { document.getElementById('out').textContent = lines.join('\n'); return; }
+  if (wi >= WIDTHS.length) { lines.push(''); return run(pi + 1, 0); }
+  var w = WIDTHS[wi];
+  var f = document.createElement('iframe');
+  f.width = w; f.height = 3000; f.src = PAGES[pi];
+  f.onload = function(){
+    var p;
+    try { p = measure(f.contentDocument, f.contentWindow, w); }
+    catch (e) { p = ['ошибка: ' + e.message]; }
+    lines.push((p.length ? 'FAIL ' : 'ok   ') + PAGES[pi].padEnd(34) + String(w).padStart(5) +
+               (p.length ? '  ' + p.join(' | ') : ''));
+    f.remove();
+    run(pi, wi + 1);
+  };
+  document.body.appendChild(f);
+}
+run(0, 0);
+</script>
+</body>
+</html>

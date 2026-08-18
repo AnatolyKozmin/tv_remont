@@ -1,0 +1,39 @@
+# Два контейнера рядом:
+#   web   — nginx, отдаёт готовую статику посетителям;
+#   admin — Node, правит тексты и пересобирает эту статику.
+#
+# Посетителей обслуживает только nginx. Если admin остановлен или упал,
+# сайт продолжает работать: страницы уже лежат на диске.
+#
+# Перед первым запуском создайте .env с паролем и секретом:
+#   ADMIN_PASSWORD=...            (пароль входа в админку)
+#   ADMIN_SECRET=...              (случайная строка, подписывает cookie сессии)
+
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - site:/usr/share/nginx/html:ro
+    depends_on:
+      - admin
+
+  admin:
+    build:
+      context: .
+      dockerfile: admin/Dockerfile
+    restart: unless-stopped
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?нужно задать ADMIN_PASSWORD в .env}
+      ADMIN_SECRET: ${ADMIN_SECRET:?нужно задать ADMIN_SECRET в .env}
+      ADMIN_PORT: "3000"
+    volumes:
+      # Тексты лежат в репозитории — их видно, их можно править и бэкапить руками.
+      - ./content:/app/content
+      # Собранный сайт: сюда пишет admin, отсюда читает web.
+      - site:/app/public
+
+volumes:
+  site:

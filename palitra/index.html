@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Палитры — сравнение | Кадр</title>
+<meta name="description" content="Служебная страница: первый экран сайта в четырёх цветовых палитрах для выбора. Не для публикации.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E6E5E0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+<style>
+/* ── Служебная обвязка страницы сравнения ──────────────── */
+body{background:#F4F4F2;padding-bottom:0}
+.lab{padding-block:34px 20px}
+.lab h1{font-size:clamp(28px,6.6vw,44px)}
+.lab p{color:#55574F;max-width:60ch;margin-top:14px}
+
+.picker{display:grid;gap:12px;margin:26px 0 8px}
+@media (min-width:760px){.picker{grid-template-columns:repeat(4,1fr)}}
+
+.opt{
+  text-align:left;cursor:pointer;background:#fff;color:#191A17;
+  border:1px solid #CFCFC9;border-radius:8px;padding:15px 16px 14px;
+  font:inherit;display:grid;gap:10px;align-content:start;
+  transition:border-color .12s ease,box-shadow .12s ease;
+}
+.opt:hover{border-color:#191A17}
+.opt[aria-pressed="true"]{border-color:#191A17;box-shadow:inset 0 0 0 2px #191A17}
+.opt__k{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6B6D66}
+.opt__t{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:-.01em;line-height:1.15}
+.opt__d{font-size:14px;line-height:1.4;color:#55574F}
+.opt__rec{
+  display:inline-block;font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;background:#A32A20;border-radius:3px;padding:4px 6px;margin-left:6px;vertical-align:2px;
+}
+.sw{display:flex;gap:0;border-radius:4px;overflow:hidden;height:34px;border:1px solid #CFCFC9}
+.sw i{flex:1}
+.hexes{font:600 11px/1.7 var(--mono);color:#6B6D66;word-spacing:.4em}
+
+.note{
+  border-left:3px solid #A32A20;padding:2px 0 2px 16px;margin:22px 0 34px;
+  color:#3A3C36;max-width:62ch;font-size:16px;
+}
+
+/* ── Превью: токены переопределяются на контейнере ─────── */
+.preview{
+  border:1px solid #CFCFC9;border-radius:10px;overflow:hidden;
+  background:var(--housing);color:var(--ink);
+}
+.preview .field{background:var(--field)}
+.preview .pv-pad{padding:26px 20px 34px}
+.preview .pv-alt{background:var(--housing-2);border-top:1px solid var(--rule);padding:26px 20px 30px}
+.preview .pv-foot{background:var(--panel);color:#C9CDCF;padding:26px 20px 30px}
+.preview .pv-foot a{color:#fff;text-decoration:none}
+.preview .tv{margin-top:22px}
+.preview .form{margin-top:24px;max-width:100%}
+@media (min-width:900px){
+  .preview .pv-pad,.preview .pv-alt,.preview .pv-foot{padding-inline:32px}
+  .pv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start}
+  .preview .tv{margin-top:0}
+}
+
+/* Палитра A — корпусный пластик (текущая) */
+.preview[data-p="a"]{
+  --housing:#E4E1D8;--housing-2:#DCD8CD;--ink:#191A17;--muted:#55574F;--rule:#C6C2B6;
+  --panel:#16181A;--glow:#7FD8F5;--signal:#C4362B;--signal-ink:#A32A20;--field:#F2F0EA;
+}
+/* Палитра A′ — охлаждённый пластик */
+.preview[data-p="a2"]{
+  --housing:#E6E5E0;--housing-2:#DEDCD6;--ink:#17191A;--muted:#54565A;--rule:#C4C3BD;
+  --panel:#16181A;--glow:#7FD8F5;--signal:#C4362B;--signal-ink:#A32A20;--field:#F3F2EE;
+}
+/* Палитра B — антистатический верстак */
+.preview[data-p="b"]{
+  --housing:#E7E9E8;--housing-2:#DDE0DF;--ink:#141A19;--muted:#4E5654;--rule:#C0C6C4;
+  --panel:#2E4A47;--glow:#E8B22A;--signal:#B3261E;--signal-ink:#96201A;--field:#F1F3F2;
+}
+/* Палитра C — приборная */
+.preview[data-p="c"]{
+  --housing:#EDEEEF;--housing-2:#E3E5E7;--ink:#14171A;--muted:#4F555B;--rule:#C7CBCE;
+  --panel:#14171A;--glow:#F0A500;--signal:#B3261E;--signal-ink:#96201A;--field:#F7F8F9;
+}
+
+.after{margin:34px 0 60px;color:#55574F;max-width:62ch}
+.after h2{font-size:22px;margin-bottom:12px}
+.after ul{display:grid;gap:9px;margin-top:12px}
+.after li{padding-left:18px;position:relative}
+.after li::before{content:"—";position:absolute;left:0;color:#9A9C94}
+</style>
+</head>
+<body>
+
+<div class="wrap lab">
+  <h1>Четыре палитры</h1>
+  <p>Один и тот же первый экран в четырёх схемах. Переключайте и смотрите — сравнивать оттенки по описанию бессмысленно. Откройте эту же страницу с телефона: там разница видна сильнее, потому что мобильные экраны врут по цветовой температуре.</p>
+
+  <div class="picker" role="group" aria-label="Выбор палитры">
+    <button class="opt" type="button" data-p="a" aria-pressed="false">
+      <span class="opt__k">Вариант A</span>
+      <span class="opt__t">Корпусный пластик</span>
+      <span class="sw" aria-hidden="true">
+        <i style="background:#E4E1D8"></i><i style="background:#DCD8CD"></i><i style="background:#16181A"></i>
+        <i style="background:#7FD8F5"></i><i style="background:#C4362B"></i>
+      </span>
+      <span class="opt__d">Первая версия. Тёплый серо-беж корпусов старых телевизоров: домашнее и узнаваемое, но желтит на тёплых экранах.</span>
+      <span class="hexes">E4E1D8 16181A 7FD8F5 C4362B</span>
+    </button>
+
+    <button class="opt" type="button" data-p="a2" aria-pressed="true">
+      <span class="opt__k">Вариант A′</span>
+      <span class="opt__t">Охлаждённый пластик<span class="opt__rec">На сайте</span></span>
+      <span class="sw" aria-hidden="true">
+        <i style="background:#E6E5E0"></i><i style="background:#DEDCD6"></i><i style="background:#16181A"></i>
+        <i style="background:#7FD8F5"></i><i style="background:#C4362B"></i>
+      </span>
+      <span class="opt__d">То же самое, но без желтизны в фоне. На тёплых экранах Android читается нейтрально, а не как выцветший пластик.</span>
+      <span class="hexes">E6E5E0 16181A 7FD8F5 C4362B</span>
+    </button>
+
+    <button class="opt" type="button" data-p="b" aria-pressed="false">
+      <span class="opt__k">Вариант B</span>
+      <span class="opt__t">Антистатический верстак</span>
+      <span class="sw" aria-hidden="true">
+        <i style="background:#E7E9E8"></i><i style="background:#DDE0DF"></i><i style="background:#2E4A47"></i>
+        <i style="background:#E8B22A"></i><i style="background:#B3261E"></i>
+      </span>
+      <span class="opt__d">Цвет ESD-коврика, на котором паяют, и предупреждающий жёлтый приборной маркировки. Максимально отраслевое.</span>
+      <span class="hexes">E7E9E8 2E4A47 E8B22A B3261E</span>
+    </button>
+
+    <button class="opt" type="button" data-p="c" aria-pressed="false">
+      <span class="opt__k">Вариант C</span>
+      <span class="opt__t">Приборная</span>
+      <span class="sw" aria-hidden="true">
+        <i style="background:#EDEEEF"></i><i style="background:#E3E5E7"></i><i style="background:#14171A"></i>
+        <i style="background:#F0A500"></i><i style="background:#B3261E"></i>
+      </span>
+      <span class="opt__d">Нейтральный серый и янтарь индикатора. Тёплый акцент на холодной базе — самый приятный контраст из четырёх.</span>
+      <span class="hexes">EDEEEF 14171A F0A500 B3261E</span>
+    </button>
+  </div>
+
+  <p class="note" id="verdict">Смотрите не на плашки, а на две вещи: как ведёт себя красная кнопка на фоне и насколько «дорого» выглядит тёмный прямоугольник экрана. Остальное — детали.</p>
+</div>
+
+<div class="wrap">
+  <div class="preview" id="pv" data-p="a2">
+    <div class="pv-pad">
+      <div class="pv-grid">
+        <div>
+          <h2 style="font-size:clamp(30px,7.4vw,50px);line-height:1.02">Телевизор<br>не показывает?</h2>
+          <p class="hero__sub">Сервисный центр «Кадр». Ремонт телевизоров в Москве на дому — инженер приедет сегодня.</p>
+          <p class="hero__geo"><b>Москва в пределах МКАД и 20 км за МКАД</b><br>Выезд и диагностика — 0 ₽ · Оплата после ремонта</p>
+
+          <div class="form">
+            <label class="form__lab" for="pv-tel">Оставьте телефон — диспетчер перезвонит за 10 минут</label>
+            <input class="field" id="pv-tel" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__">
+            <a class="btn" href="#pv" role="button">Вызвать инженера</a>
+            <p class="form__note">Или звоните: <a href="#pv">+7 (000) 000-00-00</a>, ежедневно с 8:00 до 22:00.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="tv" data-state="sound">
+            <div class="tv__body">
+              <div class="screen" role="img" aria-label="Пример экрана: есть звук, нет изображения">
+                <div class="screen__l black is-on"></div>
+                <div class="screen__l is-on">
+                  <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="bars__note">звук есть</div>
+                </div>
+              </div>
+              <div class="tv__chin"><span class="tv__mark">КАДР</span><span class="led" aria-hidden="true"></span></div>
+            </div>
+            <div class="chips" aria-hidden="true">
+              <span class="chip" aria-selected="true">Есть звук, нет изображения</span>
+              <span class="chip">Полосы на экране</span>
+              <span class="chip">Нет звука</span>
+            </div>
+            <div class="dx">
+              <p class="dx__k">Скорее всего</p>
+              <p class="dx__t">Сгорела светодиодная подсветка</p>
+              <p class="dx__p">Картинка формируется, звук идёт, но подсвечивать матрицу нечем. Проверяется за две минуты фонариком.</p>
+              <p class="dx__price">4 500 – 12 000 ₽ · зависит от диагонали</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pv-alt">
+      <p class="eyebrow">Цены</p>
+      <ul class="prices" style="margin-top:8px">
+        <li class="price">
+          <div class="price__head"><span class="price__name">Замена светодиодных линеек</span><span class="price__val">4 500 – 12 000 ₽</span></div>
+          <div class="price__bar" style="--a:10%;--b:26.7%"></div>
+          <p class="price__note">Диагональ 32″ или 75″, две линейки или четыре.</p>
+        </li>
+        <li class="price">
+          <div class="price__head"><span class="price__name">Ремонт блока питания</span><span class="price__val">2 500 – 6 000 ₽</span></div>
+          <div class="price__bar" style="--a:5.6%;--b:13.3%"></div>
+          <p class="price__note">Вздутые конденсаторы — низ вилки, замена платы — верх.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pv-foot">
+      <p style="font:700 19px/1 var(--disp);letter-spacing:.16em;color:#fff">КАДР</p>
+      <p style="font:900 30px/1 var(--disp);color:#fff;margin-top:14px">+7 (000) 000-00-00</p>
+      <p style="margin-top:8px;opacity:.7">Ежедневно с 8:00 до 22:00, включая выходные</p>
+      <div class="foot__msg" style="margin-bottom:0"><a class="msg" href="#pv">WhatsApp</a><a class="msg" href="#pv">Telegram</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap after">
+  <h2>На что смотреть</h2>
+  <ul>
+    <li>Кнопка «Вызвать инженера»: она должна тянуть взгляд, но не выглядеть криком. В <b>B</b> и <b>C</b> красный темнее и спокойнее, в <b>A</b> — звонче.</li>
+    <li>Тёмный прямоугольник экрана. В <b>A</b> и <b>C</b> это графит, читается как выключенная матрица. В <b>B</b> — сине-зелёный коврик, читается как рабочий стол мастера. Это разные истории про то, где вы находитесь.</li>
+    <li>Полоски звука и подвал: в <b>A</b> и <b>A′</b> они холодно-голубые — это цвет светодиодной подсветки, о ремонте которой половина сайта. В <b>B</b> и <b>C</b> они янтарные — цвет индикатора прибора.</li>
+    <li>Фон под текстом. Сравните <b>A</b> и <b>A′</b> в упор: разница в одном токене, но на тёплом экране телефона A уходит в желтизну, а A′ держится нейтральным.</li>
+  </ul>
+  <p style="margin-top:22px">Выбранный вариант скажите номером — переключу весь сайт за одну правку в <code>assets/style.css</code>, страницы трогать не придётся.</p>
+</div>
+
+<script>
+(function(){
+  var pv = document.getElementById('pv');
+  var opts = [].slice.call(document.querySelectorAll('.opt'));
+  var theme = document.querySelector('meta[name="theme-color"]');
+  var bg = {a:'#E4E1D8', a2:'#E6E5E0', b:'#E7E9E8', c:'#EDEEEF'};
+  opts.forEach(function(o){
+    o.addEventListener('click', function(){
+      var p = o.getAttribute('data-p');
+      pv.setAttribute('data-p', p);
+      theme.setAttribute('content', bg[p]);
+      opts.forEach(function(x){ x.setAttribute('aria-pressed', x === o ? 'true' : 'false'); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

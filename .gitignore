@@ -1,0 +1,15 @@
+# Собранный сайт — генерируется из content/, в репозитории не нужен.
+public/
+public.tmp/
+public.old/
+.draft/
+.draft.tmp/
+.draft.old/
+
+# Снимки версий, которые снимает админка перед каждым сохранением.
+content/.versions/
+
+# Пароль админки.
+.env
+
+node_modules/
