@@ -26,6 +26,7 @@ const ROOT = path.join(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
 const VERSIONS = path.join(ROOT, 'content', '.versions');
 const DRAFT = path.join(ROOT, '.draft');
+const EDITDIR = path.join(ROOT, '.edit');
 const OUT = path.join(ROOT, 'public');
 
 const PORT = Number(process.env.ADMIN_PORT || 3000);
@@ -52,6 +53,31 @@ for (const slug of R.SYMPTOM_ORDER) {
     schema: schema.symptom,
     label: slug
   };
+}
+
+/** Разбирает значение data-edit вида "home/hero" или "s:net-zvuka/prices". */
+function parseBlock(v) {
+  const i = String(v).lastIndexOf('/');
+  if (i < 0) return null;
+  const page = v.slice(0, i);
+  const group = v.slice(i + 1);
+  return PAGES[page] ? { pageKey: page, page: PAGES[page], group } : null;
+}
+
+/** Страницы сайта для выпадающего списка предпросмотра. */
+function previewPages() {
+  const common = readJson('common.json');
+  const out = [
+    { url: '/admin/site/view/', label: 'Главная' },
+    { url: '/admin/site/view/ceny/', label: 'Цены' }
+  ];
+  for (const slug of R.SYMPTOM_ORDER) {
+    out.push({
+      url: '/admin/site/view/simptomy/' + slug + '/',
+      label: (common.symptoms[slug] && common.symptoms[slug].shortLabel) || slug
+    });
+  }
+  return out;
 }
 
 function navFor(active) {
@@ -229,7 +255,7 @@ const MIME = {
 };
 
 /** Отдача файла из папки с защитой от выхода за её пределы. */
-function serveFile(res, baseDir, relPath, rebase) {
+function serveFile(res, baseDir, relPath, rebase, overlay) {
   let rel = decodeURIComponent(relPath.split('?')[0]);
   if (rel.endsWith('/')) rel += 'index.html';
   const full = path.resolve(baseDir, '.' + (rel.startsWith('/') ? rel : '/' + rel));
@@ -238,10 +264,11 @@ function serveFile(res, baseDir, relPath, rebase) {
 
   const ext = path.extname(full);
   if (rebase && ext === '.html') {
-    /* Черновик лежит под /admin/draft/, а страницы написаны с корневыми путями.
-       Без этой замены клик по ссылке уводил бы из черновика на живой сайт. */
-    const html = fs.readFileSync(full, 'utf8')
+    /* Предпросмотр лежит под /admin/..., а страницы написаны с корневыми путями.
+       Без этой замены клик по ссылке уводил бы на живой сайт. */
+    let html = fs.readFileSync(full, 'utf8')
       .replace(/(href|src)="\/(?!\/)/g, '$1="' + rebase + '/');
+    if (overlay) html = views.injectOverlay(html);
     return send(res, 200, html, MIME['.html']);
   }
   send(res, 200, fs.readFileSync(full), MIME[ext] || 'application/octet-stream');
@@ -294,10 +321,35 @@ const server = http.createServer(async (req, res) => {
       return redirect(res, '/admin/login');
     }
 
-    if (p === '/' || p === '') return redirect(res, '/admin/edit/home');
+    if (p === '/' || p === '') return redirect(res, '/admin/site');
 
     if (p.startsWith('/draft/')) return serveFile(res, DRAFT, p.slice(6), '/admin/draft');
     if (p === '/draft') return redirect(res, '/admin/draft/');
+
+    /* ── Правка прямо на сайте ── */
+    if (p === '/site' || p === '/site/') {
+      if (!fs.existsSync(EDITDIR)) build({ out: EDITDIR, edit: true });
+      return send(res, 200, views.sitePage({
+        pages: previewPages(),
+        start: '/admin/site/view/'
+      }));
+    }
+
+    if (p.startsWith('/site/view/')) {
+      if (!fs.existsSync(EDITDIR)) build({ out: EDITDIR, edit: true });
+      return serveFile(res, EDITDIR, p.slice(11) || '/', '/admin/site/view', true);
+    }
+
+    if (p === '/api/fields') {
+      const b = parseBlock(url.searchParams.get('block') || '');
+      if (!b) return json(res, 400, { error: 'Неизвестный блок' });
+      const data = readJson(b.page.file);
+      const panel = views.blockPanel(b.page.schema, data, b.group);
+      if (!panel) return json(res, 404, { error: 'Блок не описан в схеме' });
+      return json(res, 200, {
+        page: b.pageKey, title: panel.title, note: panel.note, html: panel.html
+      });
+    }
 
     if (p.startsWith('/edit/')) {
       const key = decodeURIComponent(p.slice(6));
@@ -347,10 +399,19 @@ const server = http.createServer(async (req, res) => {
 
     if (p === '/api/build' && req.method === 'POST') {
       const payload = JSON.parse(await readBody(req) || '{}');
-      const draft = payload.draft === true;
+      const target = payload.target || (payload.draft === true ? 'draft' : 'live');
+      const where = {
+        live: {},
+        draft: { out: DRAFT },
+        edit: { out: EDITDIR, edit: true }
+      }[target];
+      if (!where) return json(res, 400, { error: 'Неизвестная цель сборки' });
       try {
-        const r = build({ out: draft ? DRAFT : undefined });
-        return json(res, 200, { ok: true, pages: r.pages, draft });
+        /* Публикация заодно обновляет предпросмотр — иначе после «Опубликовать»
+           в панели остаётся старая версия страницы. */
+        const r = build(where);
+        if (target === 'live') { try { build({ out: EDITDIR, edit: true }); } catch (e) {} }
+        return json(res, 200, { ok: true, pages: r.pages, target });
       } catch (e) {
         return json(res, 400, { error: e.message, details: e.details || [] });
       }

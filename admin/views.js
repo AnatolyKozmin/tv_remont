@@ -88,22 +88,43 @@ function input(def, path, value) {
 
 /* ── Страница редактора ────────────────────────────────── */
 
+/** Поля одной группы — используется и списком, и панелью правки блока. */
+function groupFields(g, data) {
+  const paths = [];
+  const inner = g.fields.map(f => {
+    const r = field(f, data, '');
+    r.paths.forEach(p => paths.push(p));
+    return r.html;
+  }).join('\n');
+  return { inner, paths };
+}
+
 function editor(schema, data, opts) {
   const allPaths = [];
   const groups = schema.groups.map(g => {
-    const inner = g.fields.map(f => {
-      const r = field(f, data, '');
-      r.paths.forEach(p => allPaths.push(p));
-      return r.html;
-    }).join('\n');
+    const r = groupFields(g, data);
+    r.paths.forEach(p => allPaths.push(p));
     return `<section class="grp">
       <h2 class="grp__t">${esc(g.title)}</h2>
       ${g.note ? `<p class="hint hint--block">${esc(g.note)}</p>` : ''}
-      ${inner}
+      ${r.inner}
     </section>`;
   }).join('\n');
 
   return { html: groups, paths: allPaths };
+}
+
+/** Панель правки одного блока: только его поля, без остальной страницы. */
+function blockPanel(schema, data, groupKey) {
+  const g = schema.groups.find(x => x.key === groupKey);
+  if (!g) return null;
+  const r = groupFields(g, data);
+  return {
+    title: g.title,
+    note: g.note || '',
+    html: r.inner,
+    paths: r.paths
+  };
 }
 
 /* ── Каркас ────────────────────────────────────────────── */
@@ -138,6 +159,8 @@ function layout(opts) {
 
 <div class="wrap">
   <nav class="side">
+    <a href="/admin/site">← Правка на сайте</a>
+    <div class="side__sep"></div>
       ${nav}
     <div class="side__sep"></div>
     <a href="/admin/versions">История версий</a>
@@ -178,4 +201,113 @@ function loginPage(error) {
 </html>`;
 }
 
-module.exports = { editor, layout, loginPage, get };
+/* ── Режим правки на сайте ─────────────────────────────── */
+
+/** Скрипт, который вживляется в страницы предпросмотра: рисует кнопку
+    «Изменить» на каждом размеченном блоке и сообщает о нажатии наверх. */
+const OVERLAY = `<style>
+[data-edit]{transition:outline-color .12s}
+[data-edit]:hover{outline:2px dashed #1F5EFF; outline-offset:-2px}
+.__kadr-btn{
+  position:absolute; z-index:9999; top:8px; right:8px;
+  font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#1F5EFF; color:#fff; border:0; border-radius:7px;
+  padding:7px 11px; cursor:pointer; opacity:0; pointer-events:none;
+  box-shadow:0 2px 10px rgba(0,0,0,.25);
+}
+[data-edit]:hover > .__kadr-btn{opacity:1; pointer-events:auto}
+.__kadr-btn:hover{background:#0F42C8}
+</style>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a');
+    if (a && a.getAttribute('href') && a.getAttribute('href').charAt(0) === '#') return;
+  }, true);
+  document.querySelectorAll('[data-edit]').forEach(function(el){
+    var cs = getComputedStyle(el);
+    if (cs.position === 'static') el.style.position = 'relative';
+    var b = document.createElement('button');
+    b.className = '__kadr-btn';
+    b.type = 'button';
+    b.textContent = 'Изменить';
+    b.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      parent.postMessage({ kadr: 'edit', block: el.getAttribute('data-edit') }, '*');
+    });
+    el.appendChild(b);
+  });
+  parent.postMessage({ kadr: 'loaded', path: location.pathname }, '*');
+})();
+</script>`;
+
+function injectOverlay(html) {
+  return html.includes('</body>')
+    ? html.replace('</body>', OVERLAY + '\n</body>')
+    : html + OVERLAY;
+}
+
+/** Двухпанельный экран: слева сайт, справа поля выбранного блока. */
+function sitePage(opts) {
+  const options = opts.pages.map(p =>
+    `<option value="${escAttr(p.url)}"${p.url === opts.start ? ' selected' : ''}>${esc(p.label)}</option>`
+  ).join('');
+
+  return `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Правка сайта — админка «Кадр»</title>
+<link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="siteview">
+<header class="bar">
+  <div class="bar__in">
+    <a class="bar__logo" href="/admin/">КАДР<span>админка</span></a>
+    <select class="pick" id="pick">${options}</select>
+    <div class="bar__acts">
+      <span class="status" id="status"></span>
+      <a class="b b--ghost" href="/admin/edit/home">Списком</a>
+      <a class="b b--ghost" href="/admin/versions">История</a>
+      <button class="b b--go" id="publish" type="button">Опубликовать</button>
+      <a class="b b--ghost" href="/admin/logout">Выйти</a>
+    </div>
+  </div>
+</header>
+
+<div class="split">
+  <iframe class="split__frame" id="frame" src="${escAttr(opts.start)}"></iframe>
+  <aside class="split__side" id="side">
+    <div class="empty" id="empty">
+      <b>Наведите на блок сайта</b>
+      <p>На каждом блоке появится кнопка «Изменить» — нажмите её, и здесь откроются
+         тексты именно этого блока.</p>
+      <p class="hint">Страницу можно листать и переходить по ссылкам — предпросмотр
+         остаётся внутри админки.</p>
+    </div>
+    <form class="panel" id="panel" hidden>
+      <div class="panel__head">
+        <h2 class="panel__t" id="panel-t"></h2>
+        <button class="x" id="panel-x" type="button" title="Закрыть">×</button>
+      </div>
+      <p class="hint hint--block" id="panel-note"></p>
+      <div id="panel-body"></div>
+      <div class="panel__foot">
+        <button class="b b--go" id="panel-save" type="submit">Сохранить блок</button>
+        <span class="status" id="panel-status"></span>
+      </div>
+    </form>
+  </aside>
+</div>
+
+<script src="/admin/assets/site-edit.js"></script>
+</body>
+</html>`;
+}
+
+module.exports = {
+  editor, layout, loginPage, get,
+  blockPanel, injectOverlay, sitePage
+};

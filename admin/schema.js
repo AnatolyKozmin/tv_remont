@@ -19,6 +19,7 @@ const common = {
   note: 'Эти тексты стоят на всех девяти страницах сразу.',
   groups: [
     {
+      key: 'contacts',
       title: 'Контакты',
       fields: [
         { path: 'contacts.phoneDisplay', label: 'Телефон как показывается', type: 'text', max: 24 },
@@ -31,6 +32,7 @@ const common = {
       ]
     },
     {
+      key: 'legal',
       title: 'Реквизиты',
       fields: [
         { path: 'legal.orgName', label: 'Название сервиса', type: 'text', max: 60 },
@@ -44,6 +46,7 @@ const common = {
       ]
     },
     {
+      key: 'brand',
       title: 'Шапка и логотип',
       fields: [
         { path: 'brand.name', label: 'Логотип, крупная часть', type: 'text', max: 6 },
@@ -58,6 +61,7 @@ const common = {
       ]
     },
     {
+      key: 'form',
       title: 'Форма заявки',
       fields: [
         { path: 'form.label', label: 'Подпись над полем', type: 'text', max: 60 },
@@ -73,6 +77,7 @@ const common = {
       ]
     },
     {
+      key: 'footer',
       title: 'Подвал',
       fields: [
         { path: 'footer.tagline', label: 'Строка под логотипом', type: 'text', max: 60 },
@@ -88,6 +93,7 @@ const common = {
       ]
     },
     {
+      key: 'symptomNames',
       title: 'Названия неисправностей',
       note: 'Короткое — для подвала, длинное — для блоков «другие неисправности». Цена берётся с карточек на главной.',
       fields: [
@@ -106,6 +112,7 @@ const common = {
       ]
     },
     {
+      key: 'shared',
       title: 'Повторяющиеся блоки страниц симптомов',
       note: 'Правится один раз — меняется на всех шести страницах.',
       fields: [
@@ -141,6 +148,7 @@ const home = {
   title: 'Главная',
   groups: [
     {
+      key: 'seo',
       title: 'Поисковая выдача',
       fields: [
         { path: 'seo.title', label: 'Заголовок вкладки', ...SEO_TITLE },
@@ -149,6 +157,7 @@ const home = {
       ]
     },
     {
+      key: 'hero',
       title: 'Первый экран',
       fields: [
         { path: 'hero.h1Line1', label: 'Заголовок, первая строка', type: 'text', max: 16 },
@@ -159,6 +168,7 @@ const home = {
       ]
     },
     {
+      key: 'simptomy',
       title: 'Блок «Неисправности»',
       fields: [
         { path: 'simptomy.eyebrow', label: 'Надзаголовок', type: 'text', max: 20 },
@@ -181,6 +191,7 @@ const home = {
       ]
     },
     {
+      key: 'kak',
       title: 'Блок «Как работаем»',
       fields: [
         { path: 'kak.eyebrow', label: 'Надзаголовок', type: 'text', max: 20 },
@@ -196,6 +207,7 @@ const home = {
       ]
     },
     {
+      key: 'garantiya',
       title: 'Блок «Гарантия»',
       fields: [
         { path: 'garantiya.eyebrow', label: 'Надзаголовок', type: 'text', max: 24 },
@@ -211,6 +223,7 @@ const home = {
       ]
     },
     {
+      key: 'brands',
       title: 'Блок «Что берём в ремонт»',
       fields: [
         { path: 'brands.eyebrow', label: 'Надзаголовок', type: 'text', max: 24 },
@@ -228,6 +241,7 @@ const home = {
       ]
     },
     {
+      key: 'reviews',
       title: 'Блок «Отзывы»',
       note: 'Сейчас здесь заглушки. Нужны настоящие отзывы: имя, район, модель, дата и ссылка на источник.',
       fields: [
@@ -244,6 +258,7 @@ const home = {
       ]
     },
     {
+      key: 'zona',
       title: 'Блок «Зона выезда»',
       fields: [
         { path: 'zona.eyebrow', label: 'Надзаголовок', type: 'text', max: 20 },
@@ -259,6 +274,7 @@ const home = {
       ]
     },
     {
+      key: 'voprosy',
       title: 'Блок «Вопросы»',
       fields: [
         { path: 'voprosy.eyebrow', label: 'Надзаголовок', type: 'text', max: 20 },
@@ -289,6 +305,7 @@ const ceny = {
   note: 'Длина шкал под ценами считается автоматически от максимума линейки.',
   groups: [
     {
+      key: 'seo',
       title: 'Поисковая выдача',
       fields: [
         { path: 'seo.title', label: 'Заголовок вкладки', ...SEO_TITLE },
@@ -296,6 +313,7 @@ const ceny = {
       ]
     },
     {
+      key: 'hero',
       title: 'Первый экран',
       fields: [
         { path: 'hero.h1', label: 'Заголовок', type: 'text', max: 40 },
@@ -307,6 +325,7 @@ const ceny = {
       ]
     },
     {
+      key: 'groups',
       title: 'Разделы прайса',
       fields: [
         {
@@ -321,6 +340,7 @@ const ceny = {
       ]
     },
     {
+      key: 'why',
       title: 'Блок «От чего зависит цена»',
       fields: [
         { path: 'why.eyebrow', label: 'Надзаголовок', type: 'text', max: 24 },
@@ -335,6 +355,7 @@ const ceny = {
       ]
     },
     {
+      key: 'faq',
       title: 'Блок «Вопросы про оплату»',
       fields: [
         { path: 'faq.eyebrow', label: 'Надзаголовок', type: 'text', max: 24 },
@@ -349,6 +370,7 @@ const ceny = {
       ]
     },
     {
+      key: 'rel',
       title: 'Блок ссылок в конце',
       fields: [
         { path: 'rel.eyebrow', label: 'Надзаголовок', type: 'text', max: 20 },
@@ -365,6 +387,7 @@ const diagnost = {
   note: 'Интерактивный телевизор на главной. Кнопка — это переключатель под экраном, диагноз и цена показываются в панели под ним.',
   groups: [
     {
+      key: 'ui',
       title: 'Подписи на экране',
       fields: [
         { path: 'ui.tvMark', label: 'Надпись на корпусе', type: 'text', max: 8 },
@@ -378,6 +401,7 @@ const diagnost = {
       ]
     },
     {
+      key: 'chips',
       title: 'Подписи на кнопках',
       fields: [
         { path: 'chipLabels.off', label: 'Кнопка: не включается', type: 'text', max: 30 },
@@ -390,6 +414,7 @@ const diagnost = {
       ]
     },
     {
+      key: 'states',
       title: 'Диагнозы',
       fields: [
         {
@@ -414,6 +439,7 @@ const symptom = {
   title: 'Страница неисправности',
   groups: [
     {
+      key: 'seo',
       title: 'Поисковая выдача',
       fields: [
         { path: 'seo.title', label: 'Заголовок вкладки', ...SEO_TITLE },
@@ -421,6 +447,7 @@ const symptom = {
       ]
     },
     {
+      key: 'hero',
       title: 'Первый экран',
       fields: [
         { path: 'crumb', label: 'Название в хлебных крошках', type: 'text', max: 30 },
@@ -432,6 +459,7 @@ const symptom = {
       ]
     },
     {
+      key: 'inside',
       title: 'Блок «Что происходит внутри»',
       fields: [
         { path: 'inside.h2', label: 'Заголовок', type: 'text', max: 60 },
@@ -439,6 +467,7 @@ const symptom = {
       ]
     },
     {
+      key: 'check',
       title: 'Блок «Проверьте сами»',
       fields: [
         { path: 'check.lede', label: 'Вводный абзац', type: 'textarea', max: 220, hint: 'Пусто — возьмётся общий текст из раздела «Общее».' },
@@ -453,6 +482,7 @@ const symptom = {
       ]
     },
     {
+      key: 'prices',
       title: 'Прайс на этой странице',
       fields: [
         { path: 'prices.lede', label: 'Пояснение над прайсом', type: 'textarea', max: 220, hint: 'Пусто — возьмётся общий текст про шкалы.' },
@@ -460,6 +490,7 @@ const symptom = {
       ]
     },
     {
+      key: 'faq',
       title: 'Вопросы',
       fields: [
         {

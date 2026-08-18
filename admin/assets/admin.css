@@ -141,3 +141,49 @@ body.login{display:grid; place-items:center; min-height:100vh; padding:20px}
   margin-top:10px; background:transparent; border:1px solid #6B3A32;
   color:#FFD9D2; border-radius:7px; padding:5px 12px; cursor:pointer; font:inherit;
 }
+
+/* ── Правка прямо на сайте ─────────────────────────────── */
+body.siteview{height:100vh; display:flex; flex-direction:column; overflow:hidden}
+.siteview .bar{flex:0 0 auto}
+
+.pick{
+  border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink);
+  font:inherit; font-weight:600; padding:7px 10px; max-width:260px;
+}
+.pick:focus{outline:2px solid var(--accent); outline-offset:-1px}
+
+.split{flex:1 1 auto; display:grid; grid-template-columns:1fr 460px; min-height:0}
+@media (max-width:1100px){ .split{grid-template-columns:1fr 380px} }
+
+.split__frame{width:100%; height:100%; border:0; background:#fff; display:block}
+
+.split__side{
+  border-left:1px solid var(--line); background:var(--panel);
+  overflow-y:auto; padding:20px; min-width:0;
+}
+
+.empty{color:var(--dim); font-size:14px; line-height:1.6}
+.empty b{display:block; color:var(--ink); font-size:15px; margin-bottom:8px}
+.empty p{margin:0 0 10px}
+
+.panel{display:block}
+.panel__head{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+.panel__t{font-size:17px; margin:0; flex:1 1 auto}
+.x{
+  border:1px solid var(--line); background:#fff; border-radius:7px; cursor:pointer;
+  width:30px; height:30px; font-size:18px; line-height:1; color:var(--dim); flex:0 0 auto;
+}
+.x:hover{border-color:var(--ink); color:var(--ink)}
+
+.panel__foot{
+  position:sticky; bottom:-20px; background:var(--panel);
+  padding:14px 0 4px; margin-top:8px; border-top:1px solid var(--line);
+  display:flex; align-items:center; gap:12px;
+}
+.panel .list{background:#FBFAF8}
+
+/* Слишком узко для двух панелей — предупреждаем, а не ломаем вёрстку. */
+@media (max-width:900px){
+  .split{grid-template-columns:1fr; grid-template-rows:1fr auto}
+  .split__side{border-left:0; border-top:1px solid var(--line); max-height:50vh}
+}

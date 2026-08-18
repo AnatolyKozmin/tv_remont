@@ -13,3 +13,5 @@ content/.versions/
 .env
 
 node_modules/
+.edit/
+.edit.tmp/
