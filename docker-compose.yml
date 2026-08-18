@@ -14,7 +14,8 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - "80:80"
+      # На сервере, где 80-й уже занят другим проектом, задайте WEB_PORT в .env.
+      - "${WEB_PORT:-80}:80"
     volumes:
       - site:/usr/share/nginx/html:ro
     depends_on:
